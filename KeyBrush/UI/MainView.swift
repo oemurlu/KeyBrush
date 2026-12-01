@@ -44,6 +44,7 @@ struct MainView: View {
                     hotKeys: CGSSystemHotKeys(),
                     presentation: KioskPresentation()
                 ),
+                overlay: PreviewOverlay(),
                 activation: PreviewActivation()
             )
         )

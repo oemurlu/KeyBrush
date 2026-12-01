@@ -17,6 +17,7 @@ struct AppCoordinatorTests {
     private let activation = FakeActivation()
     private let blocker = FakeInputBlocker()
     private let hotKeys = FakeHotKeys()
+    private let overlay = FakeOverlay()
     private let settings = AppSettings(defaults: UserDefaults(suiteName: "AppCoordinatorTests-\(UUID().uuidString)")!)
 
     private func makeCoordinator() -> AppCoordinator {
@@ -27,7 +28,13 @@ struct AppCoordinatorTests {
             safetyTimer: FakeSafetyTimer(),
             pollInterval: .seconds(3600)
         )
-        return AppCoordinator(appState: AppState(), settings: settings, session: session, activation: activation)
+        return AppCoordinator(
+            appState: AppState(),
+            settings: settings,
+            session: session,
+            overlay: overlay,
+            activation: activation
+        )
     }
 
     // MARK: Window
@@ -54,11 +61,13 @@ struct AppCoordinatorTests {
 
     @Test func startCleaningLocksWithThePolicyFromSettings() {
         settings.lockPointer = false
+        settings.screenStyle = .black
         let coordinator = makeCoordinator()
 
         coordinator.startCleaning()
 
         #expect(coordinator.appState.lockState == .locked)
+        #expect(overlay.shownStyles == [.black])
         #expect(blocker.lastPolicy == LockPolicy(lockKeyboard: true, lockPointer: false, lockTouchBar: true))
     }
 
@@ -80,6 +89,7 @@ struct AppCoordinatorTests {
         #expect(coordinator.appState.lockState == .idle)
         #expect(coordinator.appState.lastEndReason == .stopped)
         #expect(!hotKeys.isDisabled)
+        #expect(overlay.hideCount == 1)
     }
 
     @Test func lockEndingOnItsOwnReturnsToIdle() {
@@ -91,6 +101,7 @@ struct AppCoordinatorTests {
 
         #expect(coordinator.appState.lockState == .idle)
         #expect(coordinator.appState.lastEndReason == .unlockedByUser)
+        #expect(overlay.hideCount == 1)
     }
 
     @Test func failedStartStaysIdleAndKeepsTheError() {
@@ -101,6 +112,7 @@ struct AppCoordinatorTests {
 
         #expect(coordinator.appState.lockState == .idle)
         #expect(coordinator.appState.lastLockError == .inputBlockingFailed(.tapCreationFailed))
+        #expect(overlay.shownStyles.isEmpty)
     }
 
     @Test func startCleaningIsIgnoredWhileNotIdle() {
