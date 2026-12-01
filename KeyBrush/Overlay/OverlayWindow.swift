@@ -7,7 +7,12 @@ import SwiftUI
 /// has secure input on: the event tap cannot see key presses then, so they go to the key window —
 /// which is this one, and here they do nothing.
 final class OverlayWindow: NSWindow {
-    init(screen: NSScreen, rootView: some View) {
+    /// When `true`, the app's Touch Bar area is empty while this window has focus.
+    /// System Control Strip buttons send media-key events, which the event tap already blocks.
+    private let showsEmptyTouchBar: Bool
+
+    init(screen: NSScreen, rootView: some View, showsEmptyTouchBar: Bool = true) {
+        self.showsEmptyTouchBar = showsEmptyTouchBar
         super.init(
             contentRect: screen.frame,
             styleMask: [.borderless],
@@ -23,6 +28,10 @@ final class OverlayWindow: NSWindow {
         isReleasedWhenClosed = false
         animationBehavior = .none
         contentView = NSHostingView(rootView: rootView)
+    }
+
+    override func makeTouchBar() -> NSTouchBar? {
+        showsEmptyTouchBar ? NSTouchBar() : super.makeTouchBar()
     }
 
     override var canBecomeKey: Bool { true }

@@ -24,7 +24,7 @@ extension RealMacTests {
         @Test func coversEveryDisplayAboveOtherWindows() {
             let controller = makeController()
 
-            controller.show(style: .black)
+            controller.show(style: .black, emptyTouchBar: true)
             defer { controller.hide() }
 
             #expect(controller.visibleWindowCount == NSScreen.screens.count)
@@ -38,7 +38,7 @@ extension RealMacTests {
         @Test func hideRemovesAllWindowsAndCanRunTwice() {
             let controller = makeController()
 
-            controller.show(style: .dimmed)
+            controller.show(style: .dimmed, emptyTouchBar: false)
             controller.hide()
             controller.hide()
 
@@ -58,6 +58,16 @@ extension RealMacTests {
 
             #expect(window.performKeyEquivalent(with: event))
             #expect(window.canBecomeKey)
+        }
+
+        @Test func emptyTouchBarOnlyWhenAsked() throws {
+            let screen = try #require(NSScreen.main)
+
+            let empty = OverlayWindow(screen: screen, rootView: EmptyView(), showsEmptyTouchBar: true).makeTouchBar()
+            #expect(empty?.itemIdentifiers.isEmpty == true)
+
+            let normal = OverlayWindow(screen: screen, rootView: EmptyView(), showsEmptyTouchBar: false).makeTouchBar()
+            #expect(normal == nil)
         }
     }
 }
