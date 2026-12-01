@@ -109,8 +109,12 @@ struct LockSessionTests {
     @Test func autoUnlockTimeoutEndsTheLock() throws {
         try session.start(policy: .full, autoUnlockAfter: 60)
         #expect(session.remainingTime() == 60)
+        #expect(session.remainingFraction() == 1)
 
-        clock.time += 59
+        clock.time += 15
+        #expect(session.remainingFraction() == 0.75)
+
+        clock.time += 44
         session.tick()
         #expect(session.isActive)
         #expect(session.remainingTime() == 1)
@@ -121,6 +125,7 @@ struct LockSessionTests {
         expectRestored()
         #expect(ends == [.timedOut])
         #expect(session.remainingTime() == nil)
+        #expect(session.remainingFraction() == nil)
     }
 
     @Test func timeoutIsCappedAtTheMaximumDuration() throws {
