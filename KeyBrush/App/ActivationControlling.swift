@@ -1,0 +1,9 @@
+/// App-level window and Dock behaviour, behind a protocol so the coordinator can be unit tested.
+protocol ActivationControlling {
+    /// Shows the app in the Dock and app switcher (`true`) or makes it a menu bar–only app (`false`).
+    func setShowsInDock(_ showsInDock: Bool)
+    /// Brings the app to the front.
+    func activate()
+    /// Quits the app.
+    func terminate()
+}
