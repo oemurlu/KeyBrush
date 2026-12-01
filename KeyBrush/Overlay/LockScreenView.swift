@@ -1,33 +1,48 @@
 import SwiftUI
 
-/// Content of each lock screen window: unlock hint, progress ring and optional countdown.
+/// Content of each lock screen window (approved design B): a see-through dark blue tint
+/// with a glass card holding the unlock ring, the unlock methods and the countdown.
 struct LockScreenView: View {
     let session: LockSession
     let style: ScreenStyle
 
     var body: some View {
         ZStack {
-            Color.black
-                .opacity(style == .black ? 1 : 0.8)
+            background
                 .ignoresSafeArea()
 
-            VStack(spacing: 28) {
+            VStack(spacing: 22) {
                 Text("Keyboard and mouse are locked")
-                    .font(.title.weight(.semibold))
+                    .font(.title2.weight(.semibold))
 
                 UnlockProgressRing(progress: session.unlockProgress)
 
-                VStack(spacing: 8) {
-                    Text("To unlock, hold for 3 seconds:")
-                    Text("the mouse or trackpad button  •  Left ⌘ + Right ⌘")
-                        .fontWeight(.medium)
+                VStack(spacing: 10) {
+                    Text("To unlock, hold for 3 seconds")
+                        .foregroundStyle(.white.opacity(0.85))
+                    HStack(spacing: 10) {
+                        UnlockChip(text: "Mouse button")
+                        Text("or")
+                            .foregroundStyle(.white.opacity(0.8))
+                        UnlockChip(text: "Left ⌘ + Right ⌘")
+                    }
                 }
-                .font(.title3)
-                .multilineTextAlignment(.center)
+
+                Rectangle()
+                    .fill(.white.opacity(0.16))
+                    .frame(height: 1)
 
                 AutoUnlockCountdown(session: session)
             }
             .foregroundStyle(.white)
+            .padding(.horizontal, 44)
+            .padding(.top, 40)
+            .padding(.bottom, 34)
+            .frame(width: 500)
+            .background(Color.lockTint.opacity(0.45), in: .rect(cornerRadius: 28))
+            .background(.ultraThinMaterial.opacity(style == .black ? 0 : 1), in: .rect(cornerRadius: 28))
+            .overlay(RoundedRectangle(cornerRadius: 28).strokeBorder(.white.opacity(0.22)))
+            .environment(\.colorScheme, .dark)
 
             VStack {
                 Spacer()
@@ -35,6 +50,29 @@ struct LockScreenView: View {
                     .padding(.bottom, 48)
             }
         }
+    }
+
+    /// Dimmed: see-through dark blue, the desktop stays visible. Black: fully black so dust is easy to see.
+    @ViewBuilder
+    private var background: some View {
+        switch style {
+        case .dimmed: Color.lockTint.opacity(0.55)
+        case .black: Color.black
+        }
+    }
+}
+
+/// One unlock method, drawn like a key.
+private struct UnlockChip: View {
+    let text: String
+
+    var body: some View {
+        Text(text)
+            .font(.callout.weight(.medium))
+            .padding(.horizontal, 14)
+            .frame(height: 34)
+            .background(.white.opacity(0.14), in: .rect(cornerRadius: 9))
+            .overlay(RoundedRectangle(cornerRadius: 9).strokeBorder(.white.opacity(0.22)))
     }
 }
 
@@ -47,7 +85,7 @@ private struct AutoUnlockCountdown: View {
             if let remaining = session.remainingTime(), let fraction = session.remainingFraction() {
                 VStack(spacing: 10) {
                     Text(CountdownText.string(for: remaining))
-                        .font(.system(size: 56, weight: .semibold, design: .rounded).monospacedDigit())
+                        .font(.system(size: 60, weight: .semibold).monospacedDigit())
                         .contentTransition(.numericText(countsDown: true))
 
                     CountdownBar(fraction: fraction)
@@ -55,7 +93,7 @@ private struct AutoUnlockCountdown: View {
 
                     Text("Unlocks automatically")
                         .font(.callout)
-                        .foregroundStyle(.white.opacity(0.6))
+                        .foregroundStyle(.white.opacity(0.8))
                 }
                 .accessibilityElement(children: .combine)
             }
