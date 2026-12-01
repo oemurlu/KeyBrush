@@ -2,36 +2,38 @@ import AppKit
 import Testing
 @testable import KeyBrush
 
-@MainActor
-@Suite(.serialized)
-struct KioskPresentationTests {
-    @Test func appliesKioskOptionsAndRestoresThePreviousOnes() {
-        let original = NSApp.presentationOptions
-        let kiosk = KioskPresentation()
+extension RealMacTests {
+    @MainActor
+    @Suite(.serialized)
+    struct KioskPresentationTests {
+        @Test func appliesKioskOptionsAndRestoresThePreviousOnes() {
+            let original = NSApp.presentationOptions
+            let kiosk = KioskPresentation()
 
-        kiosk.enterKioskMode()
-        #expect(NSApp.presentationOptions == KioskPresentation.kioskOptions)
+            kiosk.enterKioskMode()
+            #expect(NSApp.presentationOptions == KioskPresentation.kioskOptions)
 
-        kiosk.exitKioskMode()
-        #expect(NSApp.presentationOptions == original)
-    }
+            kiosk.exitKioskMode()
+            #expect(NSApp.presentationOptions == original)
+        }
 
-    @Test func enteringTwiceStillRestoresTheOriginalOptions() {
-        let original = NSApp.presentationOptions
-        let kiosk = KioskPresentation()
+        @Test func enteringTwiceStillRestoresTheOriginalOptions() {
+            let original = NSApp.presentationOptions
+            let kiosk = KioskPresentation()
 
-        kiosk.enterKioskMode()
-        kiosk.enterKioskMode()
-        kiosk.exitKioskMode()
+            kiosk.enterKioskMode()
+            kiosk.enterKioskMode()
+            kiosk.exitKioskMode()
 
-        #expect(NSApp.presentationOptions == original)
-    }
+            #expect(NSApp.presentationOptions == original)
+        }
 
-    @Test func exitWithoutEnterDoesNothing() {
-        let original = NSApp.presentationOptions
+        @Test func exitWithoutEnterDoesNothing() {
+            let original = NSApp.presentationOptions
 
-        KioskPresentation().exitKioskMode()
+            KioskPresentation().exitKioskMode()
 
-        #expect(NSApp.presentationOptions == original)
+            #expect(NSApp.presentationOptions == original)
+        }
     }
 }

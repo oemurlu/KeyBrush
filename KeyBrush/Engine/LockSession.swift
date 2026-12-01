@@ -1,0 +1,153 @@
+import Foundation
+import Observation
+import os
+
+/// One lock from start to end. Puts the three layers together:
+/// input blocking (event tap), system hotkeys off, and kiosk presentation.
+///
+/// Every exit path — unlock, timeout, safety limit, manual stop, failure — goes through `stop(_:)`,
+/// which restores everything. The safety limit runs off the main thread and undoes the
+/// input blocking and hotkeys by itself, so it works even if the main thread is stuck.
+@Observable
+final class LockSession {
+    /// Hard limit for any lock, whatever the settings say.
+    static let maximumDuration: TimeInterval = 10 * 60
+
+    private(set) var isActive = false
+    /// Progress of the unlock hold, 0…1.
+    private(set) var unlockProgress: Double = 0
+    /// When the auto-unlock timeout ends, on the session's clock. `nil` without a timeout.
+    private(set) var autoUnlockDeadline: TimeInterval?
+
+    /// Called on the main actor after every lock ends, with the reason.
+    @ObservationIgnored var onEnd: ((LockEndReason) -> Void)?
+
+    @ObservationIgnored private let inputBlocker: any InputBlocking
+    @ObservationIgnored private let hotKeys: any SystemHotKeysControlling
+    @ObservationIgnored private let presentation: any PresentationControlling
+    @ObservationIgnored private let safetyTimer: any SafetyTimer
+    @ObservationIgnored private let now: () -> TimeInterval
+    @ObservationIgnored private let pollInterval: Duration
+
+    @ObservationIgnored private var pollTask: Task<Void, Never>?
+    @ObservationIgnored private var safetyHandle: (any SafetyTimerHandle)?
+    @ObservationIgnored private var safetyLimitReached: OSAllocatedUnfairLock<Bool>?
+    @ObservationIgnored private var hotKeysAreOff = false
+
+    init(
+        inputBlocker: any InputBlocking,
+        hotKeys: any SystemHotKeysControlling,
+        presentation: any PresentationControlling,
+        safetyTimer: any SafetyTimer = DispatchSafetyTimer(),
+        pollInterval: Duration = .milliseconds(33),
+        now: @escaping () -> TimeInterval = { ProcessInfo.processInfo.systemUptime }
+    ) {
+        self.inputBlocker = inputBlocker
+        self.hotKeys = hotKeys
+        self.presentation = presentation
+        self.safetyTimer = safetyTimer
+        self.pollInterval = pollInterval
+        self.now = now
+    }
+
+    /// Seconds left until the auto-unlock timeout, or `nil` without a timeout.
+    func remainingTime() -> TimeInterval? {
+        autoUnlockDeadline.map { max(0, $0 - now()) }
+    }
+
+    // MARK: Start / stop
+
+    func start(
+        policy: LockPolicy,
+        autoUnlockAfter timeout: TimeInterval? = nil,
+        maximumDuration: TimeInterval = LockSession.maximumDuration,
+        detector: UnlockDetector = UnlockDetector()
+    ) throws(LockSessionError) {
+        guard !isActive else { throw .alreadyActive }
+        guard policy.isLockingAnything else { throw .nothingToLock }
+
+        do {
+            try inputBlocker.start(policy: policy, detector: detector)
+        } catch {
+            throw .inputBlockingFailed(error)
+        }
+        if policy.needsSystemHotKeysOff {
+            hotKeysAreOff = hotKeys.setHotKeysDisabled(true)
+        }
+        presentation.enterKioskMode()
+
+        isActive = true
+        unlockProgress = 0
+        autoUnlockDeadline = timeout.map { now() + min($0, maximumDuration) }
+        startSafetyTimer(after: maximumDuration)
+        startPolling()
+    }
+
+    /// Ends the lock and restores everything. Does nothing when no lock is active.
+    func stop(_ reason: LockEndReason = .stopped) {
+        guard isActive else { return }
+
+        pollTask?.cancel()
+        pollTask = nil
+        safetyHandle?.cancel()
+        safetyHandle = nil
+        safetyLimitReached = nil
+
+        inputBlocker.stop()
+        if hotKeysAreOff {
+            hotKeys.setHotKeysDisabled(false)
+            hotKeysAreOff = false
+        }
+        presentation.exitKioskMode()
+
+        isActive = false
+        unlockProgress = 0
+        autoUnlockDeadline = nil
+        onEnd?(reason)
+    }
+
+    /// Reads the blocker's status and ends the lock when needed. Called by the poll loop; public for tests.
+    func tick() {
+        guard isActive else { return }
+        let status = inputBlocker.status()
+        unlockProgress = status.unlockProgress
+
+        if status.isUnlockRequested {
+            stop(.unlockedByUser)
+        } else if !status.isRunning {
+            stop(safetyLimitReached?.withLock({ $0 }) == true ? .safetyLimit : .failed)
+        } else if let autoUnlockDeadline, now() >= autoUnlockDeadline {
+            stop(.timedOut)
+        }
+    }
+
+    // MARK: Private
+
+    private func startPolling() {
+        pollTask = Task { [weak self, pollInterval] in
+            while !Task.isCancelled {
+                guard let self else { return }
+                self.tick()
+                try? await Task.sleep(for: pollInterval)
+            }
+        }
+    }
+
+    private func startSafetyTimer(after delay: TimeInterval) {
+        let flag = OSAllocatedUnfairLock(initialState: false)
+        safetyLimitReached = flag
+        let blocker = inputBlocker
+        let hotKeys = hotKeys
+        let restoreHotKeys = hotKeysAreOff
+
+        safetyHandle = safetyTimer.schedule(after: delay) { [weak self] in
+            // Runs off the main thread on purpose: input comes back even if the main thread is stuck.
+            flag.withLock { $0 = true }
+            blocker.stop()
+            if restoreHotKeys { hotKeys.setHotKeysDisabled(false) }
+            Task { @MainActor in
+                self?.stop(.safetyLimit)
+            }
+        }
+    }
+}
