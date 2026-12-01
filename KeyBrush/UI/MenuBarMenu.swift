@@ -30,6 +30,11 @@ struct MenuBarMenu: View {
             coordinator.mainWindowDidOpen()
         }
 
+        SettingsLink {
+            Text("Options…")
+        }
+        .keyboardShortcut(",")
+
         Divider()
 
         Button("Quit KeyBrush", action: coordinator.quit)

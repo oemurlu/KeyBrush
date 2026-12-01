@@ -8,10 +8,12 @@ struct AppCoordinatorTests {
         var showsInDock: [Bool] = []
         var activateCount = 0
         var terminateCount = 0
+        var appearances: [AppearanceMode] = []
 
         func setShowsInDock(_ showsInDock: Bool) { self.showsInDock.append(showsInDock) }
         func activate() { activateCount += 1 }
         func terminate() { terminateCount += 1 }
+        func setAppearance(_ mode: AppearanceMode) { appearances.append(mode) }
     }
 
     private let activation = FakeActivation()
@@ -143,6 +145,23 @@ struct AppCoordinatorTests {
 
         #expect(coordinator.appState.lockState == .locking)
         #expect(blocker.startCount == 0)
+    }
+
+    @Test func appliesTheSavedAppearanceAtLaunch() {
+        settings.appearance = .dark
+
+        _ = makeCoordinator()
+
+        #expect(activation.appearances == [.dark])
+    }
+
+    @Test func changingAppearanceSavesAndApplies() {
+        let coordinator = makeCoordinator()
+
+        coordinator.setAppearance(.light)
+
+        #expect(settings.appearance == .light)
+        #expect(activation.appearances == [.system, .light])
     }
 
     @Test func quitTerminatesTheApp() {
