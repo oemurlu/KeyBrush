@@ -38,16 +38,26 @@ struct LockScreenView: View {
     }
 }
 
-/// "Unlocks in 4:05", shown only when the user set an auto-unlock timeout.
+/// Large time left until auto-unlock, with a straight bar that runs down to zero.
 private struct AutoUnlockCountdown: View {
     let session: LockSession
 
     var body: some View {
-        TimelineView(.periodic(from: .now, by: 1)) { _ in
-            if let remaining = session.remainingTime() {
-                Text("Unlocks automatically in \(CountdownText.string(for: remaining))")
-                    .font(.callout.monospacedDigit())
-                    .foregroundStyle(.white.opacity(0.6))
+        TimelineView(.periodic(from: .now, by: 0.1)) { _ in
+            if let remaining = session.remainingTime(), let fraction = session.remainingFraction() {
+                VStack(spacing: 10) {
+                    Text(CountdownText.string(for: remaining))
+                        .font(.system(size: 56, weight: .semibold, design: .rounded).monospacedDigit())
+                        .contentTransition(.numericText(countsDown: true))
+
+                    CountdownBar(fraction: fraction)
+                        .accessibilityHidden(true)
+
+                    Text("Unlocks automatically")
+                        .font(.callout)
+                        .foregroundStyle(.white.opacity(0.6))
+                }
+                .accessibilityElement(children: .combine)
             }
         }
     }

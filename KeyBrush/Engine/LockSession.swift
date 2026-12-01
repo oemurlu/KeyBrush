@@ -20,6 +20,8 @@ final class LockSession {
     private(set) var unlockProgress: Double = 0
     /// When the auto-unlock timeout ends, on the session's clock. `nil` without a timeout.
     private(set) var autoUnlockDeadline: TimeInterval?
+    /// Full length of the auto-unlock timeout. `nil` without a timeout.
+    private(set) var autoUnlockDuration: TimeInterval?
 
     /// Called on the main actor after every lock ends, with the reason.
     @ObservationIgnored var onEnd: ((LockEndReason) -> Void)?
@@ -57,6 +59,12 @@ final class LockSession {
         autoUnlockDeadline.map { max(0, $0 - now()) }
     }
 
+    /// Share of the auto-unlock time still left, from 1 (just locked) down to 0. `nil` without a timeout.
+    func remainingFraction() -> Double? {
+        guard let remaining = remainingTime(), let autoUnlockDuration, autoUnlockDuration > 0 else { return nil }
+        return min(1, remaining / autoUnlockDuration)
+    }
+
     // MARK: Start / stop
 
     func start(
@@ -80,7 +88,8 @@ final class LockSession {
 
         isActive = true
         unlockProgress = 0
-        autoUnlockDeadline = timeout.map { now() + min($0, maximumDuration) }
+        autoUnlockDuration = timeout.map { min($0, maximumDuration) }
+        autoUnlockDeadline = autoUnlockDuration.map { now() + $0 }
         startSafetyTimer(after: maximumDuration)
         startPolling()
     }
@@ -105,6 +114,7 @@ final class LockSession {
         isActive = false
         unlockProgress = 0
         autoUnlockDeadline = nil
+        autoUnlockDuration = nil
         onEnd?(reason)
     }
 
