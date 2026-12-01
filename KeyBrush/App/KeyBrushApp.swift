@@ -2,14 +2,22 @@ import SwiftUI
 
 @main
 struct KeyBrushApp: App {
-    @State private var appState = AppState()
-    @State private var settings = AppSettings()
+    @State private var coordinator = AppCoordinator(
+        appState: AppState(),
+        settings: AppSettings(),
+        activation: AppKitActivation()
+    )
 
     var body: some Scene {
-        WindowGroup {
+        Window("KeyBrush", id: MainWindow.id) {
             MainView()
-                .environment(appState)
-                .environment(settings)
+                .environment(coordinator)
+        }
+        .windowResizability(.contentSize)
+
+        MenuBarExtra("KeyBrush", systemImage: coordinator.appState.isLocked ? "lock.fill" : "keyboard") {
+            MenuBarMenu()
+                .environment(coordinator)
         }
     }
 }
