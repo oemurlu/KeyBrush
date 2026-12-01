@@ -36,6 +36,15 @@ struct MainView: View {
 #Preview {
     MainView()
         .environment(
-            AppCoordinator(appState: AppState(), settings: AppSettings(), activation: PreviewActivation())
+            AppCoordinator(
+                appState: AppState(),
+                settings: AppSettings(),
+                session: LockSession(
+                    inputBlocker: EventTap(),
+                    hotKeys: CGSSystemHotKeys(),
+                    presentation: KioskPresentation()
+                ),
+                activation: PreviewActivation()
+            )
         )
 }

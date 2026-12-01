@@ -1,3 +1,4 @@
+import AppKit
 import Observation
 
 /// Owns app flow: the main window's Dock presence, starting and stopping a lock, quitting.
@@ -7,13 +8,44 @@ import Observation
 final class AppCoordinator {
     let appState: AppState
     let settings: AppSettings
+    let session: LockSession
 
-    @ObservationIgnored private let activation: ActivationControlling
+    @ObservationIgnored private let activation: any ActivationControlling
+    @ObservationIgnored private var terminationObserver: (any NSObjectProtocol)?
 
-    init(appState: AppState, settings: AppSettings, activation: ActivationControlling) {
+    init(appState: AppState, settings: AppSettings, session: LockSession, activation: any ActivationControlling) {
         self.appState = appState
         self.settings = settings
+        self.session = session
         self.activation = activation
+
+        session.onEnd = { [weak self] reason in
+            self?.lockDidEnd(reason)
+        }
+        // Restore hotkeys and presentation if the app quits during a lock.
+        terminationObserver = NotificationCenter.default.addObserver(
+            forName: NSApplication.willTerminateNotification,
+            object: nil,
+            queue: .main
+        ) { [weak self] _ in
+            MainActor.assumeIsolated {
+                self?.session.stop(.stopped)
+            }
+        }
+    }
+
+    /// The live app: real event tap, CGS hotkeys and kiosk presentation.
+    static func live() -> AppCoordinator {
+        AppCoordinator(
+            appState: AppState(),
+            settings: AppSettings(),
+            session: LockSession(
+                inputBlocker: EventTap(),
+                hotKeys: CGSSystemHotKeys(),
+                presentation: KioskPresentation()
+            ),
+            activation: AppKitActivation()
+        )
     }
 
     // MARK: Main window
@@ -31,15 +63,35 @@ final class AppCoordinator {
 
     // MARK: Lock
 
-    /// Placeholder until the lock engine exists (Phase 2): only changes state.
     func startCleaning() {
         guard appState.lockState == .idle else { return }
-        appState.lockState = .locked
+        appState.lockState = .locking
+        appState.lastLockError = nil
+        appState.lastEndReason = nil
+
+        let policy = LockPolicy(
+            lockKeyboard: settings.lockKeyboard,
+            lockPointer: settings.lockPointer,
+            lockTouchBar: settings.lockTouchBar
+        )
+        let timeout = settings.autoUnlockSeconds > 0 ? TimeInterval(settings.autoUnlockSeconds) : nil
+
+        do {
+            try session.start(policy: policy, autoUnlockAfter: timeout)
+            appState.lockState = .locked
+        } catch {
+            appState.lockState = .idle
+            appState.lastLockError = error
+        }
     }
 
-    /// Placeholder until the lock engine exists (Phase 2): only changes state.
     func stopCleaning() {
+        session.stop(.stopped)
+    }
+
+    private func lockDidEnd(_ reason: LockEndReason) {
         appState.lockState = .idle
+        appState.lastEndReason = reason
     }
 
     // MARK: App

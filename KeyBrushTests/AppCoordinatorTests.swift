@@ -15,11 +15,22 @@ struct AppCoordinatorTests {
     }
 
     private let activation = FakeActivation()
+    private let blocker = FakeInputBlocker()
+    private let hotKeys = FakeHotKeys()
+    private let settings = AppSettings(defaults: UserDefaults(suiteName: "AppCoordinatorTests-\(UUID().uuidString)")!)
 
     private func makeCoordinator() -> AppCoordinator {
-        let defaults = UserDefaults(suiteName: "AppCoordinatorTests-\(UUID().uuidString)")!
-        return AppCoordinator(appState: AppState(), settings: AppSettings(defaults: defaults), activation: activation)
+        let session = LockSession(
+            inputBlocker: blocker,
+            hotKeys: hotKeys,
+            presentation: FakePresentation(),
+            safetyTimer: FakeSafetyTimer(),
+            pollInterval: .seconds(3600)
+        )
+        return AppCoordinator(appState: AppState(), settings: settings, session: session, activation: activation)
     }
+
+    // MARK: Window
 
     @Test func openingTheWindowShowsTheDockIconAndActivates() {
         let coordinator = makeCoordinator()
@@ -39,14 +50,57 @@ struct AppCoordinatorTests {
         #expect(activation.showsInDock == [true, false])
     }
 
-    @Test func startAndStopCleaningChangeTheLockState() {
+    // MARK: Lock
+
+    @Test func startCleaningLocksWithThePolicyFromSettings() {
+        settings.lockPointer = false
         let coordinator = makeCoordinator()
 
         coordinator.startCleaning()
+
         #expect(coordinator.appState.lockState == .locked)
+        #expect(blocker.lastPolicy == LockPolicy(lockKeyboard: true, lockPointer: false, lockTouchBar: true))
+    }
+
+    @Test func autoUnlockSettingBecomesATimeout() {
+        settings.autoUnlockSeconds = 60
+        let coordinator = makeCoordinator()
+
+        coordinator.startCleaning()
+
+        #expect(coordinator.session.remainingTime() != nil)
+    }
+
+    @Test func stopCleaningReturnsToIdleWithReason() {
+        let coordinator = makeCoordinator()
+        coordinator.startCleaning()
 
         coordinator.stopCleaning()
+
         #expect(coordinator.appState.lockState == .idle)
+        #expect(coordinator.appState.lastEndReason == .stopped)
+        #expect(!hotKeys.isDisabled)
+    }
+
+    @Test func lockEndingOnItsOwnReturnsToIdle() {
+        let coordinator = makeCoordinator()
+        coordinator.startCleaning()
+
+        blocker.setStatus { $0.isUnlockRequested = true }
+        coordinator.session.tick()
+
+        #expect(coordinator.appState.lockState == .idle)
+        #expect(coordinator.appState.lastEndReason == .unlockedByUser)
+    }
+
+    @Test func failedStartStaysIdleAndKeepsTheError() {
+        blocker.startError = .tapCreationFailed
+        let coordinator = makeCoordinator()
+
+        coordinator.startCleaning()
+
+        #expect(coordinator.appState.lockState == .idle)
+        #expect(coordinator.appState.lastLockError == .inputBlockingFailed(.tapCreationFailed))
     }
 
     @Test func startCleaningIsIgnoredWhileNotIdle() {
@@ -56,6 +110,7 @@ struct AppCoordinatorTests {
         coordinator.startCleaning()
 
         #expect(coordinator.appState.lockState == .locking)
+        #expect(blocker.startCount == 0)
     }
 
     @Test func quitTerminatesTheApp() {
