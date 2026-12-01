@@ -27,6 +27,8 @@ final class AppCoordinator {
         self.overlay = overlay
         self.activation = activation
 
+        activation.setAppearance(settings.appearance)
+
         session.onEnd = { [weak self] reason in
             self?.lockDidEnd(reason)
         }
@@ -69,6 +71,18 @@ final class AppCoordinator {
     /// The main window closed: keep running from the menu bar only.
     func mainWindowDidClose() {
         activation.setShowsInDock(false)
+    }
+
+    /// Settings and other windows opened: bring the app forward.
+    func auxiliaryWindowDidOpen() {
+        activation.activate()
+    }
+
+    // MARK: Appearance
+
+    func setAppearance(_ mode: AppearanceMode) {
+        settings.appearance = mode
+        activation.setAppearance(mode)
     }
 
     // MARK: Lock

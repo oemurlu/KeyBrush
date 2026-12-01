@@ -105,6 +105,7 @@ struct NoActivation: ActivationControlling {
     func setShowsInDock(_ showsInDock: Bool) {}
     func activate() {}
     func terminate() {}
+    func setAppearance(_ mode: AppearanceMode) {}
 }
 
 final class FakeOverlay: OverlayPresenting {

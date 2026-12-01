@@ -1,41 +1,85 @@
 import SwiftUI
 
-/// Placeholder main window content. Replaced by the final design in Phase 4.
+/// Main window (approved mockup A): pick how long, then start.
 struct MainView: View {
+    static let repositoryURL = URL(string: "https://github.com/oemurlu/KeyBrush")!
+
     @Environment(AppCoordinator.self) private var coordinator
+    @Environment(\.openSettings) private var openSettings
 
     var body: some View {
-        VStack(spacing: 16) {
-            Image(systemName: "keyboard")
-                .font(.system(size: 48))
-                .foregroundStyle(.tint)
-                .accessibilityHidden(true)
+        @Bindable var settings = coordinator.settings
 
-            Text("KeyBrush")
-                .font(.title)
+        VStack(spacing: 0) {
+            VStack(spacing: 18) {
+                MascotPlaceholder()
+                    .frame(width: 64, height: 64)
+                    .frame(width: 96, height: 96)
+                    .background(Color.brandTile, in: .rect(cornerRadius: 24))
 
-            Text(coordinator.appState.isLocked ? "Locked" : "Ready")
-                .foregroundStyle(.secondary)
+                VStack(spacing: 6) {
+                    Text(coordinator.appState.isLocked ? "Cleaning…" : "Ready to clean")
+                        .font(.title.weight(.bold))
+                    Text("Keyboard, mouse and trackpad stop until you unlock.")
+                        .foregroundStyle(.secondary)
+                }
 
-            if coordinator.appState.isLocked {
-                Button("Stop Cleaning", action: coordinator.stopCleaning)
-                    .controlSize(.large)
-            } else {
-                Button("Start Cleaning", action: coordinator.startCleaning)
-                    .controlSize(.large)
-                    .buttonStyle(.borderedProminent)
-
-                VStack(spacing: 4) {
-                    Text("Unlocks by itself after \(AutoUnlockText.duration(seconds: coordinator.settings.autoUnlockSeconds)).")
-                    Text("Unlock early: hold the mouse button or Left ⌘ + Right ⌘ for 3 s.")
+                HStack(spacing: 10) {
+                    Text("Unlocks by itself after")
+                        .foregroundStyle(.secondary)
+                    Picker("Unlocks by itself after", selection: $settings.autoUnlockSeconds) {
+                        ForEach(AppSettings.autoUnlockChoices, id: \.self) { seconds in
+                            Text(AutoUnlockText.shortDuration(seconds: seconds)).tag(seconds)
+                        }
+                    }
+                    .pickerStyle(.segmented)
+                    .labelsHidden()
+                    .fixedSize()
                 }
                 .font(.callout)
-                .foregroundStyle(.secondary)
-                .multilineTextAlignment(.center)
+
+                if coordinator.appState.isLocked {
+                    Button("Stop Cleaning", action: coordinator.stopCleaning)
+                        .controlSize(.extraLarge)
+                } else {
+                    Button(action: coordinator.startCleaning) {
+                        Text("Start Cleaning")
+                            .font(.headline)
+                            .padding(.horizontal, 20)
+                    }
+                    .controlSize(.extraLarge)
+                    .buttonStyle(.borderedProminent)
+                    .tint(.brandAccent)
+                    .keyboardShortcut(.defaultAction)
+                }
+
+                Text("Unlock early: hold the mouse button or Left ⌘ + Right ⌘ for 3 seconds.")
+                    .font(.footnote)
+                    .foregroundStyle(.secondary)
+                    .multilineTextAlignment(.center)
             }
+            .padding(.horizontal, 48)
+            .frame(maxHeight: .infinity)
+
+            Divider()
+
+            HStack {
+                Link(destination: Self.repositoryURL) {
+                    Label("Made by @oemurlu", systemImage: "chevron.left.forwardslash.chevron.right")
+                }
+                Spacer()
+                Button("Options…") {
+                    openSettings()
+                    coordinator.auxiliaryWindowDidOpen()
+                }
+                .buttonStyle(.link)
+            }
+            .font(.footnote)
+            .foregroundStyle(.secondary)
+            .padding(.horizontal, 18)
+            .frame(height: 38)
         }
-        .padding(40)
-        .frame(minWidth: 420, minHeight: 320)
+        .frame(width: 640, height: 440)
         .onAppear(perform: coordinator.mainWindowDidOpen)
         .onDisappear(perform: coordinator.mainWindowDidClose)
     }

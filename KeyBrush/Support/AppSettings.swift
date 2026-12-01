@@ -13,6 +13,7 @@ final class AppSettings {
         static let screenStyle = "screenStyle"
         static let autoUnlockSeconds = "autoUnlockSeconds"
         static let launchToClean = "launchToClean"
+        static let appearance = "appearance"
     }
 
     /// Allowed values for `autoUnlockSeconds`. A lock always ends on its own, so there is no "off".
@@ -47,6 +48,11 @@ final class AppSettings {
         didSet { defaults.set(launchToClean, forKey: Key.launchToClean) }
     }
 
+    /// Light, dark, or follow the Mac.
+    var appearance: AppearanceMode {
+        didSet { defaults.set(appearance.rawValue, forKey: Key.appearance) }
+    }
+
     init(defaults: UserDefaults = .standard) {
         self.defaults = defaults
         lockKeyboard = defaults.object(forKey: Key.lockKeyboard) as? Bool ?? true
@@ -56,5 +62,6 @@ final class AppSettings {
         let seconds = defaults.object(forKey: Key.autoUnlockSeconds) as? Int ?? Self.defaultAutoUnlockSeconds
         autoUnlockSeconds = Self.autoUnlockChoices.contains(seconds) ? seconds : Self.defaultAutoUnlockSeconds
         launchToClean = defaults.object(forKey: Key.launchToClean) as? Bool ?? false
+        appearance = defaults.string(forKey: Key.appearance).flatMap(AppearanceMode.init) ?? .system
     }
 }

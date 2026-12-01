@@ -11,6 +11,11 @@ struct KeyBrushApp: App {
         }
         .windowResizability(.contentSize)
 
+        Settings {
+            SettingsView()
+                .environment(coordinator)
+        }
+
         MenuBarExtra("KeyBrush", systemImage: coordinator.appState.isLocked ? "lock.fill" : "keyboard") {
             MenuBarMenu()
                 .environment(coordinator)
