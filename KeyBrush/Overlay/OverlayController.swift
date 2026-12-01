@@ -1,0 +1,70 @@
+import AppKit
+import SwiftUI
+
+/// `OverlayPresenting` with one `OverlayWindow` per display. Rebuilds the windows when displays change.
+final class OverlayController: OverlayPresenting {
+    private let session: LockSession
+    private let cursor = CursorControl()
+    private var windows: [OverlayWindow] = []
+    private var style: ScreenStyle = .dimmed
+    private var screenObserver: (any NSObjectProtocol)?
+
+    init(session: LockSession) {
+        self.session = session
+    }
+
+    /// Number of lock screen windows on screen right now.
+    var visibleWindowCount: Int {
+        windows.filter(\.isVisible).count
+    }
+
+    var isShowing: Bool {
+        !windows.isEmpty
+    }
+
+    func show(style: ScreenStyle) {
+        self.style = style
+        buildWindows()
+        cursor.hide()
+
+        if screenObserver == nil {
+            screenObserver = NotificationCenter.default.addObserver(
+                forName: NSApplication.didChangeScreenParametersNotification,
+                object: nil,
+                queue: .main
+            ) { [weak self] _ in
+                MainActor.assumeIsolated {
+                    guard let self, self.isShowing else { return }
+                    self.buildWindows()
+                }
+            }
+        }
+    }
+
+    func hide() {
+        if let screenObserver {
+            NotificationCenter.default.removeObserver(screenObserver)
+            self.screenObserver = nil
+        }
+        removeWindows()
+        cursor.show()
+    }
+
+    private func buildWindows() {
+        removeWindows()
+        windows = NSScreen.screens.map { screen in
+            OverlayWindow(screen: screen, rootView: LockScreenView(session: session, style: style))
+        }
+        windows.forEach { $0.orderFrontRegardless() }
+
+        // The window on the main display takes keyboard focus, so stray key presses end up here.
+        NSApp.activate()
+        let keyWindow = windows.first { $0.screen == NSScreen.main } ?? windows.first
+        keyWindow?.makeKeyAndOrderFront(nil)
+    }
+
+    private func removeWindows() {
+        windows.forEach { $0.orderOut(nil) }
+        windows.removeAll()
+    }
+}

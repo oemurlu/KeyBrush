@@ -10,13 +10,21 @@ final class AppCoordinator {
     let settings: AppSettings
     let session: LockSession
 
+    @ObservationIgnored private let overlay: any OverlayPresenting
     @ObservationIgnored private let activation: any ActivationControlling
     @ObservationIgnored private var terminationObserver: (any NSObjectProtocol)?
 
-    init(appState: AppState, settings: AppSettings, session: LockSession, activation: any ActivationControlling) {
+    init(
+        appState: AppState,
+        settings: AppSettings,
+        session: LockSession,
+        overlay: any OverlayPresenting,
+        activation: any ActivationControlling
+    ) {
         self.appState = appState
         self.settings = settings
         self.session = session
+        self.overlay = overlay
         self.activation = activation
 
         session.onEnd = { [weak self] reason in
@@ -36,14 +44,16 @@ final class AppCoordinator {
 
     /// The live app: real event tap, CGS hotkeys and kiosk presentation.
     static func live() -> AppCoordinator {
-        AppCoordinator(
+        let session = LockSession(
+            inputBlocker: EventTap(),
+            hotKeys: CGSSystemHotKeys(),
+            presentation: KioskPresentation()
+        )
+        return AppCoordinator(
             appState: AppState(),
             settings: AppSettings(),
-            session: LockSession(
-                inputBlocker: EventTap(),
-                hotKeys: CGSSystemHotKeys(),
-                presentation: KioskPresentation()
-            ),
+            session: session,
+            overlay: OverlayController(session: session),
             activation: AppKitActivation()
         )
     }
@@ -78,6 +88,7 @@ final class AppCoordinator {
 
         do {
             try session.start(policy: policy, autoUnlockAfter: timeout)
+            overlay.show(style: settings.screenStyle)
             appState.lockState = .locked
         } catch {
             appState.lockState = .idle
@@ -90,6 +101,7 @@ final class AppCoordinator {
     }
 
     private func lockDidEnd(_ reason: LockEndReason) {
+        overlay.hide()
         appState.lockState = .idle
         appState.lastEndReason = reason
     }

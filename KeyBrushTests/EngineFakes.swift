@@ -106,3 +106,11 @@ struct NoActivation: ActivationControlling {
     func activate() {}
     func terminate() {}
 }
+
+final class FakeOverlay: OverlayPresenting {
+    private(set) var shownStyles: [ScreenStyle] = []
+    private(set) var hideCount = 0
+
+    func show(style: ScreenStyle) { shownStyles.append(style) }
+    func hide() { hideCount += 1 }
+}
