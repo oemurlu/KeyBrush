@@ -1,0 +1,59 @@
+import Foundation
+import Observation
+
+/// User settings, stored in `UserDefaults`.
+///
+/// Each property writes itself back on change, so views can bind to it directly.
+@Observable
+final class AppSettings {
+    enum Key {
+        static let lockKeyboard = "lockKeyboard"
+        static let lockPointer = "lockPointer"
+        static let lockTouchBar = "lockTouchBar"
+        static let screenStyle = "screenStyle"
+        static let autoUnlockSeconds = "autoUnlockSeconds"
+        static let launchToClean = "launchToClean"
+    }
+
+    /// Allowed values for `autoUnlockSeconds`. `0` means no timeout.
+    static let autoUnlockChoices = [0, 30, 60, 120, 300]
+
+    @ObservationIgnored private let defaults: UserDefaults
+
+    var lockKeyboard: Bool {
+        didSet { defaults.set(lockKeyboard, forKey: Key.lockKeyboard) }
+    }
+
+    var lockPointer: Bool {
+        didSet { defaults.set(lockPointer, forKey: Key.lockPointer) }
+    }
+
+    var lockTouchBar: Bool {
+        didSet { defaults.set(lockTouchBar, forKey: Key.lockTouchBar) }
+    }
+
+    var screenStyle: ScreenStyle {
+        didSet { defaults.set(screenStyle.rawValue, forKey: Key.screenStyle) }
+    }
+
+    /// Unlock automatically after this many seconds. `0` turns the timeout off.
+    var autoUnlockSeconds: Int {
+        didSet { defaults.set(autoUnlockSeconds, forKey: Key.autoUnlockSeconds) }
+    }
+
+    /// Start a lock right after the app launches.
+    var launchToClean: Bool {
+        didSet { defaults.set(launchToClean, forKey: Key.launchToClean) }
+    }
+
+    init(defaults: UserDefaults = .standard) {
+        self.defaults = defaults
+        lockKeyboard = defaults.object(forKey: Key.lockKeyboard) as? Bool ?? true
+        lockPointer = defaults.object(forKey: Key.lockPointer) as? Bool ?? true
+        lockTouchBar = defaults.object(forKey: Key.lockTouchBar) as? Bool ?? true
+        screenStyle = defaults.string(forKey: Key.screenStyle).flatMap(ScreenStyle.init) ?? .dimmed
+        let seconds = defaults.object(forKey: Key.autoUnlockSeconds) as? Int ?? 0
+        autoUnlockSeconds = Self.autoUnlockChoices.contains(seconds) ? seconds : 0
+        launchToClean = defaults.object(forKey: Key.launchToClean) as? Bool ?? false
+    }
+}
