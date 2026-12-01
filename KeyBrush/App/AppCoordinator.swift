@@ -88,7 +88,7 @@ final class AppCoordinator {
 
         do {
             try session.start(policy: policy, autoUnlockAfter: timeout)
-            overlay.show(style: settings.screenStyle)
+            overlay.show(style: settings.screenStyle, emptyTouchBar: policy.touchBar)
             appState.lockState = .locked
         } catch {
             appState.lockState = .idle

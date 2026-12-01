@@ -68,7 +68,17 @@ struct AppCoordinatorTests {
 
         #expect(coordinator.appState.lockState == .locked)
         #expect(overlay.shownStyles == [.black])
+        #expect(overlay.emptyTouchBarValues == [true])
         #expect(blocker.lastPolicy == LockPolicy(lockKeyboard: true, lockPointer: false, lockTouchBar: true))
+    }
+
+    @Test func touchBarSettingReachesTheOverlay() {
+        settings.lockTouchBar = false
+        let coordinator = makeCoordinator()
+
+        coordinator.startCleaning()
+
+        #expect(overlay.emptyTouchBarValues == [false])
     }
 
     @Test func autoUnlockSettingBecomesATimeout() {

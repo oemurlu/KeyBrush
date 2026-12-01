@@ -109,8 +109,12 @@ struct NoActivation: ActivationControlling {
 
 final class FakeOverlay: OverlayPresenting {
     private(set) var shownStyles: [ScreenStyle] = []
+    private(set) var emptyTouchBarValues: [Bool] = []
     private(set) var hideCount = 0
 
-    func show(style: ScreenStyle) { shownStyles.append(style) }
+    func show(style: ScreenStyle, emptyTouchBar: Bool) {
+        shownStyles.append(style)
+        emptyTouchBarValues.append(emptyTouchBar)
+    }
     func hide() { hideCount += 1 }
 }
