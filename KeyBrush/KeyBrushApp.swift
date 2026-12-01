@@ -11,7 +11,7 @@ import SwiftUI
 struct KeyBrushApp: App {
     var body: some Scene {
         WindowGroup {
-            ContentView()
+            SpikeView()
         }
     }
 }
