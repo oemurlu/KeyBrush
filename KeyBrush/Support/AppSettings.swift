@@ -15,8 +15,9 @@ final class AppSettings {
         static let launchToClean = "launchToClean"
     }
 
-    /// Allowed values for `autoUnlockSeconds`. `0` means no timeout.
-    static let autoUnlockChoices = [0, 30, 60, 120, 300]
+    /// Allowed values for `autoUnlockSeconds`. A lock always ends on its own, so there is no "off".
+    static let autoUnlockChoices = [15, 30, 60, 120, 300]
+    static let defaultAutoUnlockSeconds = 30
 
     @ObservationIgnored private let defaults: UserDefaults
 
@@ -36,7 +37,7 @@ final class AppSettings {
         didSet { defaults.set(screenStyle.rawValue, forKey: Key.screenStyle) }
     }
 
-    /// Unlock automatically after this many seconds. `0` turns the timeout off.
+    /// Unlock automatically after this many seconds. One of `autoUnlockChoices`.
     var autoUnlockSeconds: Int {
         didSet { defaults.set(autoUnlockSeconds, forKey: Key.autoUnlockSeconds) }
     }
@@ -52,8 +53,8 @@ final class AppSettings {
         lockPointer = defaults.object(forKey: Key.lockPointer) as? Bool ?? true
         lockTouchBar = defaults.object(forKey: Key.lockTouchBar) as? Bool ?? true
         screenStyle = defaults.string(forKey: Key.screenStyle).flatMap(ScreenStyle.init) ?? .dimmed
-        let seconds = defaults.object(forKey: Key.autoUnlockSeconds) as? Int ?? 0
-        autoUnlockSeconds = Self.autoUnlockChoices.contains(seconds) ? seconds : 0
+        let seconds = defaults.object(forKey: Key.autoUnlockSeconds) as? Int ?? Self.defaultAutoUnlockSeconds
+        autoUnlockSeconds = Self.autoUnlockChoices.contains(seconds) ? seconds : Self.defaultAutoUnlockSeconds
         launchToClean = defaults.object(forKey: Key.launchToClean) as? Bool ?? false
     }
 }

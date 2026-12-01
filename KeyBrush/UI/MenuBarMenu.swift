@@ -6,10 +6,21 @@ struct MenuBarMenu: View {
     @Environment(\.openWindow) private var openWindow
 
     var body: some View {
+        @Bindable var settings = coordinator.settings
+
         if coordinator.appState.isLocked {
             Button("Stop Cleaning", action: coordinator.stopCleaning)
         } else {
-            Button("Start Cleaning", action: coordinator.startCleaning)
+            Button("Start Cleaning (\(AutoUnlockText.duration(seconds: settings.autoUnlockSeconds)))",
+                   action: coordinator.startCleaning)
+        }
+
+        Text("Unlock early: hold the mouse button or Left ⌘ + Right ⌘ for 3 s")
+
+        Picker("Auto-unlock After", selection: $settings.autoUnlockSeconds) {
+            ForEach(AppSettings.autoUnlockChoices, id: \.self) { seconds in
+                Text(AutoUnlockText.duration(seconds: seconds)).tag(seconds)
+            }
         }
 
         Divider()

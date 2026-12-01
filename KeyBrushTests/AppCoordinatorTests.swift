@@ -18,6 +18,7 @@ struct AppCoordinatorTests {
     private let blocker = FakeInputBlocker()
     private let hotKeys = FakeHotKeys()
     private let overlay = FakeOverlay()
+    private let safetyTimer = FakeSafetyTimer()
     private let settings = AppSettings(defaults: UserDefaults(suiteName: "AppCoordinatorTests-\(UUID().uuidString)")!)
 
     private func makeCoordinator() -> AppCoordinator {
@@ -25,7 +26,7 @@ struct AppCoordinatorTests {
             inputBlocker: blocker,
             hotKeys: hotKeys,
             presentation: FakePresentation(),
-            safetyTimer: FakeSafetyTimer(),
+            safetyTimer: safetyTimer,
             pollInterval: .seconds(3600)
         )
         return AppCoordinator(
@@ -81,13 +82,22 @@ struct AppCoordinatorTests {
         #expect(overlay.emptyTouchBarValues == [false])
     }
 
-    @Test func autoUnlockSettingBecomesATimeout() {
+    @Test func autoUnlockSettingSetsTimeoutAndShortSafetyLimit() {
         settings.autoUnlockSeconds = 60
         let coordinator = makeCoordinator()
 
         coordinator.startCleaning()
 
         #expect(coordinator.session.remainingTime() != nil)
+        #expect(safetyTimer.lastDelay == 60 + LockSession.safetyMargin)
+    }
+
+    @Test func defaultLockEndsWithinAMinute() {
+        let coordinator = makeCoordinator()
+
+        coordinator.startCleaning()
+
+        #expect(safetyTimer.lastDelay == 30 + LockSession.safetyMargin)
     }
 
     @Test func stopCleaningReturnsToIdleWithReason() {

@@ -84,10 +84,14 @@ final class AppCoordinator {
             lockPointer: settings.lockPointer,
             lockTouchBar: settings.lockTouchBar
         )
-        let timeout = settings.autoUnlockSeconds > 0 ? TimeInterval(settings.autoUnlockSeconds) : nil
+        let timeout = TimeInterval(settings.autoUnlockSeconds)
 
         do {
-            try session.start(policy: policy, autoUnlockAfter: timeout)
+            try session.start(
+                policy: policy,
+                autoUnlockAfter: timeout,
+                maximumDuration: min(timeout + LockSession.safetyMargin, LockSession.maximumDuration)
+            )
             overlay.show(style: settings.screenStyle, emptyTouchBar: policy.touchBar)
             appState.lockState = .locked
         } catch {
