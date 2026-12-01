@@ -10,8 +10,10 @@ import os
 /// input blocking and hotkeys by itself, so it works even if the main thread is stuck.
 @Observable
 final class LockSession {
-    /// Hard limit for any lock, whatever the settings say.
+    /// Hard limit for any lock, whatever the caller asks for.
     static let maximumDuration: TimeInterval = 10 * 60
+    /// The safety limit fires this long after the auto-unlock time, in case the normal path fails.
+    static let safetyMargin: TimeInterval = 15
 
     private(set) var isActive = false
     /// Progress of the unlock hold, 0…1.

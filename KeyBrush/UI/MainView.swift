@@ -24,10 +24,18 @@ struct MainView: View {
                 Button("Start Cleaning", action: coordinator.startCleaning)
                     .controlSize(.large)
                     .buttonStyle(.borderedProminent)
+
+                VStack(spacing: 4) {
+                    Text("Unlocks by itself after \(AutoUnlockText.duration(seconds: coordinator.settings.autoUnlockSeconds)).")
+                    Text("Unlock early: hold the mouse button or Left ⌘ + Right ⌘ for 3 s.")
+                }
+                .font(.callout)
+                .foregroundStyle(.secondary)
+                .multilineTextAlignment(.center)
             }
         }
         .padding(40)
-        .frame(minWidth: 360, minHeight: 280)
+        .frame(minWidth: 420, minHeight: 320)
         .onAppear(perform: coordinator.mainWindowDidOpen)
         .onDisappear(perform: coordinator.mainWindowDidClose)
     }

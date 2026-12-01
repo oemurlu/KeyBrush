@@ -19,7 +19,7 @@ struct AppSettingsTests {
         #expect(settings.lockPointer)
         #expect(settings.lockTouchBar)
         #expect(settings.screenStyle == .dimmed)
-        #expect(settings.autoUnlockSeconds == 0)
+        #expect(settings.autoUnlockSeconds == 30)
         #expect(!settings.launchToClean)
     }
 
@@ -51,6 +51,13 @@ struct AppSettingsTests {
         let settings = AppSettings(defaults: defaults)
 
         #expect(settings.screenStyle == .dimmed)
-        #expect(settings.autoUnlockSeconds == 0)
+        #expect(settings.autoUnlockSeconds == 30)
+    }
+
+    @Test func oldOffValueBecomesTheDefault() {
+        let defaults = makeDefaults()
+        defaults.set(0, forKey: AppSettings.Key.autoUnlockSeconds)
+
+        #expect(AppSettings(defaults: defaults).autoUnlockSeconds == 30)
     }
 }
