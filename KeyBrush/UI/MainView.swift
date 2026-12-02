@@ -80,10 +80,17 @@ struct MainView: View {
                     .multilineTextAlignment(.center)
 
                 if let error = coordinator.appState.lastLockError {
-                    Label(LockErrorText.message(for: error), systemImage: "exclamationmark.triangle")
-                        .font(.footnote)
-                        .foregroundStyle(.orange)
-                        .multilineTextAlignment(.center)
+                    VStack(spacing: 6) {
+                        Label(LockErrorText.message(for: error), systemImage: "exclamationmark.triangle")
+                            .foregroundStyle(.orange)
+                            .multilineTextAlignment(.center)
+
+                        if case .inputBlockingFailed = error {
+                            Button("Open System Settings", action: coordinator.openPermissionSettings)
+                                .buttonStyle(.link)
+                        }
+                    }
+                    .font(.footnote)
                 }
             }
             .padding(.horizontal, 48)
