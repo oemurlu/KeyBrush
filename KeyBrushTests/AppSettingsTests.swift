@@ -27,6 +27,23 @@ struct AppSettingsTests {
         #expect(!settings.hasCompletedSetup)
     }
 
+    @Test func languageFollowsTheMacByDefault() {
+        #expect(AppSettings(defaults: makeDefaults()).language == .system)
+    }
+
+    @Test func languageIsStoredAndSetsTheAppsLanguageList() {
+        let defaults = makeDefaults()
+        let settings = AppSettings(defaults: defaults)
+
+        settings.language = .german
+        #expect(AppSettings(defaults: defaults).language == .german)
+        #expect(defaults.persistentDomain(forName: suiteName)?["AppleLanguages"] as? [String] == ["de"])
+
+        settings.language = .system
+        #expect(AppSettings(defaults: defaults).language == .system)
+        #expect(defaults.persistentDomain(forName: suiteName)?["AppleLanguages"] == nil)
+    }
+
     @Test func changesAreStoredAndReloaded() {
         let defaults = makeDefaults()
         let settings = AppSettings(defaults: defaults)

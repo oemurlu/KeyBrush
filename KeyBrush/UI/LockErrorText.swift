@@ -2,14 +2,15 @@ import Foundation
 
 /// User-facing text for a lock that could not start.
 nonisolated enum LockErrorText {
-    static func message(for error: LockSessionError) -> String {
-        switch error {
+    static func message(for error: LockSessionError, locale: Locale = .current) -> String {
+        let text: LocalizedStringResource = switch error {
         case .nothingToLock:
-            String(localized: "Nothing is selected to lock. Turn something on in Options › What to Lock.")
+            "Nothing is selected to lock. Turn something on in Options › What to Lock."
         case .inputBlockingFailed:
-            String(localized: "KeyBrush needs permission to lock the keyboard and mouse. Allow it in System Settings › Privacy & Security.")
+            "KeyBrush needs permission to lock the keyboard and mouse. Allow it in System Settings › Privacy & Security."
         case .alreadyActive:
-            String(localized: "A lock is already running.")
+            "A lock is already running."
         }
+        return LocalizedText.string(text, locale: locale)
     }
 }

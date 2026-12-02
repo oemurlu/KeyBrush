@@ -3,6 +3,7 @@ import SwiftUI
 /// Settings › Unlocking.
 struct UnlockSettingsView: View {
     @Environment(AppCoordinator.self) private var coordinator
+    @Environment(\.locale) private var locale
 
     var body: some View {
         @Bindable var settings = coordinator.settings
@@ -11,7 +12,7 @@ struct UnlockSettingsView: View {
             Section {
                 Picker("Unlock automatically after", selection: $settings.autoUnlockSeconds) {
                     ForEach(AppSettings.autoUnlockChoices, id: \.self) { seconds in
-                        Text(AutoUnlockText.duration(seconds: seconds)).tag(seconds)
+                        Text(AutoUnlockText.duration(seconds: seconds, locale: locale)).tag(seconds)
                     }
                 }
             } footer: {

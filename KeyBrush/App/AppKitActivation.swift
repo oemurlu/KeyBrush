@@ -14,6 +14,17 @@ struct AppKitActivation: ActivationControlling {
         NSApp.terminate(nil)
     }
 
+    func relaunch() {
+        let configuration = NSWorkspace.OpenConfiguration()
+        configuration.createsNewApplicationInstance = true
+        NSWorkspace.shared.openApplication(at: Bundle.main.bundleURL, configuration: configuration) { _, error in
+            guard error == nil else { return }
+            Task { @MainActor in
+                NSApp.terminate(nil)
+            }
+        }
+    }
+
     func setAppearance(_ mode: AppearanceMode) {
         switch mode {
         case .system: NSApp.appearance = nil

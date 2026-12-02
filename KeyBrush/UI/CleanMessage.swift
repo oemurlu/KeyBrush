@@ -2,16 +2,16 @@ import Foundation
 
 /// The short, friendly line shown after a clean. Rotates so it doesn't feel canned.
 nonisolated enum CleanMessage {
-    static func headline(forClean number: Int) -> String {
-        let messages = [
-            String(localized: "Sparkling. Nice work!"),
-            String(localized: "Crumbs gone. Keys happy."),
-            String(localized: "Fresh as new."),
+    static func headline(forClean number: Int, locale: Locale = .current) -> String {
+        let messages: [LocalizedStringResource] = [
+            "Sparkling. Nice work!",
+            "Crumbs gone. Keys happy.",
+            "Fresh as new.",
         ]
-        return messages[max(0, number) % messages.count]
+        return LocalizedText.string(messages[max(0, number) % messages.count], locale: locale)
     }
 
-    static func detail(forClean number: Int) -> String {
-        String(localized: "That was clean #\(number).")
+    static func detail(forClean number: Int, locale: Locale = .current) -> String {
+        LocalizedText.string("That was clean #\(number).", locale: locale)
     }
 }

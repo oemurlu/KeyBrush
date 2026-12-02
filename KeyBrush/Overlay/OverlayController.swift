@@ -10,6 +10,7 @@ final class OverlayController: OverlayPresenting {
     private var emptyTouchBar = true
     private var unlockMethods = UnlockMethods.holdMethods
     private var touchIDPrompt: NSView?
+    private var locale = Locale.current
     private var screenObserver: (any NSObjectProtocol)?
 
     init(session: LockSession) {
@@ -25,11 +26,12 @@ final class OverlayController: OverlayPresenting {
         !windows.isEmpty
     }
 
-    func show(style: ScreenStyle, emptyTouchBar: Bool, unlockMethods: UnlockMethods, touchIDPrompt: NSView?) {
+    func show(style: ScreenStyle, emptyTouchBar: Bool, unlockMethods: UnlockMethods, touchIDPrompt: NSView?, locale: Locale) {
         self.style = style
         self.emptyTouchBar = emptyTouchBar
         self.unlockMethods = unlockMethods
         self.touchIDPrompt = touchIDPrompt
+        self.locale = locale
         buildWindows()
         cursor.hide()
 
@@ -69,7 +71,8 @@ final class OverlayController: OverlayPresenting {
                     style: style,
                     unlockMethods: unlockMethods,
                     touchIDPrompt: screen == promptScreen ? touchIDPrompt : nil
-                ),
+                )
+                .environment(\.locale, locale),
                 showsEmptyTouchBar: emptyTouchBar
             )
         }

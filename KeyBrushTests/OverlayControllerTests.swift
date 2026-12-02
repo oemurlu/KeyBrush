@@ -24,7 +24,7 @@ extension RealMacTests {
         @Test func coversEveryDisplayAboveOtherWindows() {
             let controller = makeController()
 
-            controller.show(style: .black, emptyTouchBar: true, unlockMethods: .holdMethods, touchIDPrompt: nil)
+            controller.show(style: .black, emptyTouchBar: true, unlockMethods: .holdMethods, touchIDPrompt: nil, locale: .current)
             defer { controller.hide() }
 
             #expect(controller.visibleWindowCount == NSScreen.screens.count)
@@ -38,7 +38,7 @@ extension RealMacTests {
         @Test func hideRemovesAllWindowsAndCanRunTwice() {
             let controller = makeController()
 
-            controller.show(style: .dimmed, emptyTouchBar: false, unlockMethods: .holdMethods, touchIDPrompt: nil)
+            controller.show(style: .dimmed, emptyTouchBar: false, unlockMethods: .holdMethods, touchIDPrompt: nil, locale: .current)
             controller.hide()
             controller.hide()
 

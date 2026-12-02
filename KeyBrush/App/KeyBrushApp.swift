@@ -10,6 +10,7 @@ struct KeyBrushApp: App {
         Window("KeyBrush", id: MainWindow.id) {
             MainView()
                 .environment(coordinator)
+                .environment(\.locale, coordinator.locale)
         }
         .windowResizability(.contentSize)
 
@@ -17,11 +18,13 @@ struct KeyBrushApp: App {
             SettingsView()
                 .environment(coordinator)
                 .environment(loginItem)
+                .environment(\.locale, coordinator.locale)
         }
 
         MenuBarExtra {
             MenuBarMenu()
                 .environment(coordinator)
+                .environment(\.locale, coordinator.locale)
         } label: {
             Group {
                 if coordinator.appState.isLocked {

@@ -4,6 +4,7 @@ import SwiftUI
 struct MenuBarMenu: View {
     @Environment(AppCoordinator.self) private var coordinator
     @Environment(\.openWindow) private var openWindow
+    @Environment(\.locale) private var locale
 
     var body: some View {
         @Bindable var settings = coordinator.settings
@@ -11,7 +12,7 @@ struct MenuBarMenu: View {
         if coordinator.appState.isLocked {
             Button("Stop Cleaning", action: coordinator.stopCleaning)
         } else {
-            Button("Start Cleaning (\(AutoUnlockText.duration(seconds: settings.autoUnlockSeconds)))") {
+            Button("Start Cleaning (\(AutoUnlockText.duration(seconds: settings.autoUnlockSeconds, locale: locale)))") {
                 coordinator.startCleaning()
                 if coordinator.showsSetup {
                     // No permission yet: the main window shows the setup flow.
@@ -25,7 +26,7 @@ struct MenuBarMenu: View {
 
         Picker("Auto-unlock After", selection: $settings.autoUnlockSeconds) {
             ForEach(AppSettings.autoUnlockChoices, id: \.self) { seconds in
-                Text(AutoUnlockText.duration(seconds: seconds)).tag(seconds)
+                Text(AutoUnlockText.duration(seconds: seconds, locale: locale)).tag(seconds)
             }
         }
 

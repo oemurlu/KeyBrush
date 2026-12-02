@@ -10,6 +10,20 @@ struct GeneralSettingsView: View {
         @Bindable var loginItem = self.loginItem
 
         Form {
+            LanguagePicker()
+            if coordinator.needsRestartForLanguage {
+                HStack(spacing: 8) {
+                    Image(systemName: "info.circle")
+                        .foregroundStyle(.tint)
+                        .accessibilityHidden(true)
+                    Text("The menu bar and window titles change after a restart.")
+                        .font(.callout)
+                        .foregroundStyle(.secondary)
+                    Spacer()
+                    Button("Restart Now", action: coordinator.relaunchForLanguage)
+                }
+            }
+
             Picker("Appearance", selection: $settings.appearance) {
                 Text("Match the Mac").tag(AppearanceMode.system)
                 Text("Light").tag(AppearanceMode.light)

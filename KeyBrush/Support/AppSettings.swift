@@ -19,6 +19,10 @@ final class AppSettings {
         static let hasCompletedSetup = "hasCompletedSetup"
         static let playsSounds = "playsSounds"
         static let unlockWithTouchID = "unlockWithTouchID"
+        static let language = "language"
+        /// The system key for an app's own language list. Set, it makes the next launch use that
+        /// language everywhere (menus too); the same key System Settings › Language & Region writes.
+        static let appleLanguages = "AppleLanguages"
     }
 
     /// Allowed values for `autoUnlockSeconds`. A lock always ends on its own, so there is no "off".
@@ -78,6 +82,19 @@ final class AppSettings {
         didSet { defaults.set(playsSounds, forKey: Key.playsSounds) }
     }
 
+    /// The language KeyBrush shows. Also written as the app's `AppleLanguages`, so menus and
+    /// window titles follow after the next launch.
+    var language: AppLanguage {
+        didSet {
+            defaults.set(language.rawValue, forKey: Key.language)
+            if language == .system {
+                defaults.removeObject(forKey: Key.appleLanguages)
+            } else {
+                defaults.set([language.rawValue], forKey: Key.appleLanguages)
+            }
+        }
+    }
+
     /// The first-launch setup flow was finished once.
     var hasCompletedSetup: Bool {
         didSet { defaults.set(hasCompletedSetup, forKey: Key.hasCompletedSetup) }
@@ -98,5 +115,6 @@ final class AppSettings {
         hasCompletedSetup = defaults.object(forKey: Key.hasCompletedSetup) as? Bool ?? false
         playsSounds = defaults.object(forKey: Key.playsSounds) as? Bool ?? true
         unlockWithTouchID = defaults.object(forKey: Key.unlockWithTouchID) as? Bool ?? false
+        language = defaults.string(forKey: Key.language).flatMap(AppLanguage.init) ?? .system
     }
 }
