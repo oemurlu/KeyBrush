@@ -163,6 +163,10 @@ final class AppCoordinator {
                 )
             )
             let usesTouchID = settings.unlockWithTouchID && touchID.isAvailable
+            // Start Touch ID first: its inline prompt view goes into the lock screen.
+            let touchIDPrompt = usesTouchID
+                ? touchID.begin { [weak self] in self?.session.stop(.unlockedByUser) }
+                : nil
             overlay.show(
                 style: settings.screenStyle,
                 emptyTouchBar: policy.touchBar,
@@ -170,14 +174,10 @@ final class AppCoordinator {
                     pointerHold: settings.unlockWithPointerHold,
                     commandHold: settings.unlockWithCommandHold,
                     touchID: usesTouchID
-                )
+                ),
+                touchIDPrompt: touchIDPrompt
             )
             appState.lockState = .locked
-            if usesTouchID {
-                touchID.begin { [weak self] in
-                    self?.session.stop(.unlockedByUser)
-                }
-            }
             playSound(.lock)
         } catch {
             appState.lockState = .idle

@@ -6,6 +6,8 @@ struct LockScreenView: View {
     let session: LockSession
     let style: ScreenStyle
     var unlockMethods = UnlockMethods.holdMethods
+    /// Inline Touch ID prompt; only the main display's lock screen has one.
+    var touchIDPrompt: NSView?
 
     var body: some View {
         ZStack {
@@ -18,7 +20,7 @@ struct LockScreenView: View {
 
                 UnlockProgressRing(progress: session.unlockProgress)
 
-                UnlockMethodList(methods: unlockMethods)
+                UnlockMethodList(methods: unlockMethods, touchIDPrompt: touchIDPrompt)
 
                 Rectangle()
                     .fill(.white.opacity(0.16))
@@ -71,6 +73,7 @@ struct LockScreenView: View {
 /// the countdown below already says the lock ends on its own.
 private struct UnlockMethodList: View {
     let methods: UnlockMethods
+    let touchIDPrompt: NSView?
 
     var body: some View {
         if methods.hasHoldMethod || methods.touchID {
@@ -92,8 +95,16 @@ private struct UnlockMethodList: View {
                     }
                 }
                 if methods.touchID {
-                    Label(methods.hasHoldMethod ? "Or touch Touch ID" : "To unlock, touch Touch ID", systemImage: "touchid")
-                        .foregroundStyle(.white.opacity(0.85))
+                    HStack(spacing: 8) {
+                        if let touchIDPrompt {
+                            HostedView(view: touchIDPrompt)
+                                .frame(width: 32, height: 32)
+                        } else {
+                            Image(systemName: "touchid")
+                        }
+                        Text(methods.hasHoldMethod ? "Or touch Touch ID" : "To unlock, touch Touch ID")
+                    }
+                    .foregroundStyle(.white.opacity(0.85))
                 }
             }
         }

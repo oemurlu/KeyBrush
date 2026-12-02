@@ -1,3 +1,4 @@
+import AppKit
 import Foundation
 import os
 @testable import KeyBrush
@@ -122,9 +123,11 @@ final class FakeOverlay: OverlayPresenting {
     private(set) var shownStyles: [ScreenStyle] = []
     private(set) var emptyTouchBarValues: [Bool] = []
     private(set) var unlockMethodValues: [UnlockMethods] = []
+    private(set) var touchIDPrompts: [NSView?] = []
     private(set) var hideCount = 0
 
-    func show(style: ScreenStyle, emptyTouchBar: Bool, unlockMethods: UnlockMethods) {
+    func show(style: ScreenStyle, emptyTouchBar: Bool, unlockMethods: UnlockMethods, touchIDPrompt: NSView?) {
+        touchIDPrompts.append(touchIDPrompt)
         shownStyles.append(style)
         emptyTouchBarValues.append(emptyTouchBar)
         unlockMethodValues.append(unlockMethods)
@@ -145,10 +148,13 @@ final class FakeTouchID: BiometricUnlocking {
     private(set) var beginCount = 0
     private(set) var cancelCount = 0
     private var onSuccess: (@MainActor () -> Void)?
+    /// What `begin` hands back as the inline prompt.
+    let promptView = NSView()
 
-    func begin(onSuccess: @escaping @MainActor () -> Void) {
+    func begin(onSuccess: @escaping @MainActor () -> Void) -> NSView? {
         beginCount += 1
         self.onSuccess = onSuccess
+        return promptView
     }
 
     func cancel() {
