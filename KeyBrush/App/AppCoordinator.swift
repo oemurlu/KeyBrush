@@ -165,7 +165,7 @@ final class AppCoordinator {
             let usesTouchID = settings.unlockWithTouchID && touchID.isAvailable
             // Start Touch ID first: its inline prompt view goes into the lock screen.
             let touchIDPrompt = usesTouchID
-                ? touchID.begin { [weak self] in self?.session.startTimedUnlock() }
+                ? touchID.begin { [weak self] in self?.session.stop(.unlockedByUser) }
                 : nil
             overlay.show(
                 style: settings.screenStyle,

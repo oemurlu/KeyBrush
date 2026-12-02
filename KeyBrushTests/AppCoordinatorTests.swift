@@ -170,7 +170,7 @@ struct AppCoordinatorTests {
         #expect(overlay.unlockMethodValues.map(\.touchID) == [false])
     }
 
-    @Test func touchIDStartsTheTimedUnlockWhenTurnedOn() {
+    @Test func touchIDUnlocksWhenTurnedOn() {
         touchID.isAvailable = true
         settings.unlockWithTouchID = true
         let coordinator = makeCoordinator()
@@ -180,8 +180,8 @@ struct AppCoordinatorTests {
         #expect(overlay.touchIDPrompts.first.flatMap { $0 } === touchID.promptView)
         touchID.succeed()
 
-        // Touch ID starts the 3 s ring fill (see LockSessionTests); the lock is still on for now.
-        #expect(coordinator.appState.lockState == .locked)
+        #expect(coordinator.appState.lockState == .idle)
+        #expect(coordinator.appState.lastEndReason == .unlockedByUser)
     }
 
     @Test func touchIDIsSkippedWhenNotSetUp() {
