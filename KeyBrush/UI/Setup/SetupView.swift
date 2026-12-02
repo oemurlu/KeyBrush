@@ -43,7 +43,7 @@ struct SetupView: View {
                 }
                 Spacer()
                 Button(nextTitle, action: model.next)
-                    .buttonStyle(.borderedProminent)
+                    .prominentButtonStyle()
                     .tint(.brandAccent)
                     .controlSize(.large)
                     .disabled(!model.canContinue)
