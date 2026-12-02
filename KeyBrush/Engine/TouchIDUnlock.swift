@@ -24,7 +24,7 @@ final class TouchIDUnlock: BiometricUnlocking {
         context.localizedFallbackTitle = ""
         self.context = context
         // Pair the view now, before the first request, so the system never shows its own dialog.
-        let promptView = LAAuthenticationView(context: context, controlSize: .large)
+        let promptView = LAAuthenticationView(context: context, controlSize: .small)
         task = Task {
             while !Task.isCancelled {
                 do {
