@@ -48,6 +48,9 @@ struct SetupView: View {
                     .controlSize(.large)
                     .disabled(!model.canContinue)
                     .keyboardShortcut(.defaultAction)
+                    // A new button for each title: on macOS 26 the glass highlight
+                    // otherwise keeps the width of the previous, shorter title.
+                    .id("\(model.step)-\(model.practiceCompleted)")
             }
             .padding(.horizontal, 24)
             .frame(height: 64)
