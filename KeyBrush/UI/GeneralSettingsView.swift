@@ -3,9 +3,11 @@ import SwiftUI
 /// Settings › General.
 struct GeneralSettingsView: View {
     @Environment(AppCoordinator.self) private var coordinator
+    @Environment(LoginItemModel.self) private var loginItem
 
     var body: some View {
         @Bindable var settings = coordinator.settings
+        @Bindable var loginItem = self.loginItem
 
         Form {
             Picker("Appearance", selection: $settings.appearance) {
@@ -16,11 +18,29 @@ struct GeneralSettingsView: View {
             .pickerStyle(.segmented)
 
             Toggle("Start cleaning when KeyBrush opens", isOn: $settings.launchToClean)
+
+            Toggle(isOn: $loginItem.isEnabled) {
+                Text("Open at login")
+                if loginItem.needsApproval {
+                    Text("Allow KeyBrush in System Settings › Login Items.")
+                } else if loginItem.registrationFailed {
+                    Text("Could not change this. Try again in System Settings › Login Items.")
+                }
+            }
+
+            if loginItem.needsApproval || loginItem.registrationFailed {
+                Button("Open Login Items Settings", action: loginItem.openSystemSettings)
+                    .buttonStyle(.link)
+            }
         }
         .formStyle(.grouped)
         .fixedSize(horizontal: false, vertical: true)
         .onChange(of: settings.appearance) { _, mode in
             coordinator.setAppearance(mode)
         }
+        .onChange(of: loginItem.isEnabled) {
+            loginItem.apply()
+        }
+        .onAppear(perform: loginItem.refresh)
     }
 }
