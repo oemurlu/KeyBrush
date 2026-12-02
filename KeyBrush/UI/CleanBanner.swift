@@ -4,12 +4,13 @@ import SwiftUI
 struct CleanBanner: View {
     let number: Int
     let onDismiss: () -> Void
+    @Environment(\.locale) private var locale
 
     var body: some View {
         HStack(spacing: 10) {
             Image(systemName: "checkmark.circle.fill")
                 .accessibilityHidden(true)
-            Text("\(Text(CleanMessage.headline(forClean: number)).bold()) \(CleanMessage.detail(forClean: number))")
+            Text("\(Text(CleanMessage.headline(forClean: number, locale: locale)).bold()) \(CleanMessage.detail(forClean: number, locale: locale))")
                 .frame(maxWidth: .infinity, alignment: .leading)
             Button("Dismiss", systemImage: "xmark", action: onDismiss)
                 .labelStyle(.iconOnly)

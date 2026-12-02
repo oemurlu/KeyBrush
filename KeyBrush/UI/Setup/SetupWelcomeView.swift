@@ -12,6 +12,14 @@ struct SetupWelcomeView: View {
 
             Text("KeyBrush stops your keyboard, mouse and trackpad for a short time, so you can wipe them without pressing anything by accident.")
                 .foregroundStyle(.secondary)
+            HStack(spacing: 6) {
+                Image(systemName: "globe")
+                    .foregroundStyle(.secondary)
+                    .accessibilityHidden(true)
+                LanguagePicker()
+                    .fixedSize()
+            }
+            .padding(.top, 6)
         }
     }
 }

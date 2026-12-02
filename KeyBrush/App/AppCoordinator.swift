@@ -12,11 +12,14 @@ final class AppCoordinator {
     let permission: PermissionMonitor
     let touchID: any BiometricUnlocking
     let stats: CleanStats
+    /// The language this run started in. Menus and window titles stay in it until a relaunch.
+    let launchLanguage: AppLanguage
 
     @ObservationIgnored private let overlay: any OverlayPresenting
     @ObservationIgnored private let activation: any ActivationControlling
     @ObservationIgnored private let sounds: any SoundPlaying
     @ObservationIgnored private var terminationObserver: (any NSObjectProtocol)?
+    @ObservationIgnored private let systemLanguages: () -> [String]
 
     init(
         appState: AppState,
@@ -27,7 +30,9 @@ final class AppCoordinator {
         activation: any ActivationControlling,
         sounds: any SoundPlaying,
         touchID: any BiometricUnlocking,
-        stats: CleanStats
+        stats: CleanStats,
+        systemLanguages: @escaping () -> [String] = SystemLanguages.preferred,
+        launchLanguages: [String] = Bundle.main.preferredLocalizations
     ) {
         self.appState = appState
         self.settings = settings
@@ -38,6 +43,8 @@ final class AppCoordinator {
         self.sounds = sounds
         self.touchID = touchID
         self.stats = stats
+        self.systemLanguages = systemLanguages
+        launchLanguage = AppLanguage.bestMatch(for: launchLanguages)
 
         activation.setAppearance(settings.appearance)
 
@@ -76,6 +83,34 @@ final class AppCoordinator {
         )
         coordinator.appDidLaunch()
         return coordinator
+    }
+
+    // MARK: Language
+
+    /// The supported language that matches the Mac's language list.
+    var macLanguage: AppLanguage {
+        AppLanguage.bestMatch(for: systemLanguages())
+    }
+
+    /// The language the app's own views show right now.
+    var displayLanguage: AppLanguage {
+        settings.language == .system ? macLanguage : settings.language
+    }
+
+    /// Locale for the app's views. Keeps the Mac's region formats while the language is unchanged.
+    var locale: Locale {
+        displayLanguage == launchLanguage ? .current : Locale(identifier: displayLanguage.rawValue)
+    }
+
+    /// The views changed language, but menus and window titles need a relaunch to follow.
+    var needsRestartForLanguage: Bool {
+        displayLanguage != launchLanguage
+    }
+
+    /// Relaunches so menus and window titles use the new language. Not during a lock.
+    func relaunchForLanguage() {
+        guard !appState.isLocked else { return }
+        activation.relaunch()
     }
 
     // MARK: Main window
@@ -175,7 +210,8 @@ final class AppCoordinator {
                     commandHold: settings.unlockWithCommandHold,
                     touchID: usesTouchID
                 ),
-                touchIDPrompt: touchIDPrompt
+                touchIDPrompt: touchIDPrompt,
+                locale: locale
             )
             appState.lockState = .locked
             playSound(.lock)

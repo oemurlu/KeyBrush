@@ -6,6 +6,7 @@ struct MainView: View {
 
     @Environment(AppCoordinator.self) private var coordinator
     @Environment(\.openSettings) private var openSettings
+    @Environment(\.locale) private var locale
 
     var body: some View {
         Group {
@@ -56,7 +57,7 @@ struct MainView: View {
                         .foregroundStyle(.secondary)
                     Picker("Unlocks by itself after", selection: $settings.autoUnlockSeconds) {
                         ForEach(AppSettings.autoUnlockChoices, id: \.self) { seconds in
-                            Text(AutoUnlockText.shortDuration(seconds: seconds)).tag(seconds)
+                            Text(AutoUnlockText.shortDuration(seconds: seconds, locale: locale)).tag(seconds)
                         }
                     }
                     .pickerStyle(.segmented)
@@ -87,7 +88,7 @@ struct MainView: View {
 
                 if let error = coordinator.appState.lastLockError {
                     VStack(spacing: 6) {
-                        Label(LockErrorText.message(for: error), systemImage: "exclamationmark.triangle")
+                        Label(LockErrorText.message(for: error, locale: locale), systemImage: "exclamationmark.triangle")
                             .foregroundStyle(.orange)
                             .multilineTextAlignment(.center)
 

@@ -106,6 +106,7 @@ final class TestClock {
 }
 
 struct NoActivation: ActivationControlling {
+    func relaunch() {}
     func setShowsInDock(_ showsInDock: Bool) {}
     func activate() {}
     func terminate() {}
@@ -126,7 +127,7 @@ final class FakeOverlay: OverlayPresenting {
     private(set) var touchIDPrompts: [NSView?] = []
     private(set) var hideCount = 0
 
-    func show(style: ScreenStyle, emptyTouchBar: Bool, unlockMethods: UnlockMethods, touchIDPrompt: NSView?) {
+    func show(style: ScreenStyle, emptyTouchBar: Bool, unlockMethods: UnlockMethods, touchIDPrompt: NSView?, locale: Locale) {
         touchIDPrompts.append(touchIDPrompt)
         shownStyles.append(style)
         emptyTouchBarValues.append(emptyTouchBar)
