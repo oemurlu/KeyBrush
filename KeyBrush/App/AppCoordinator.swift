@@ -163,7 +163,15 @@ final class AppCoordinator {
                 )
             )
             let usesTouchID = settings.unlockWithTouchID && touchID.isAvailable
-            overlay.show(style: settings.screenStyle, emptyTouchBar: policy.touchBar, showsTouchID: usesTouchID)
+            overlay.show(
+                style: settings.screenStyle,
+                emptyTouchBar: policy.touchBar,
+                unlockMethods: UnlockMethods(
+                    pointerHold: settings.unlockWithPointerHold,
+                    commandHold: settings.unlockWithCommandHold,
+                    touchID: usesTouchID
+                )
+            )
             appState.lockState = .locked
             if usesTouchID {
                 touchID.begin { [weak self] in
