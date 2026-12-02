@@ -9,6 +9,7 @@ final class AppCoordinator {
     let appState: AppState
     let settings: AppSettings
     let session: LockSession
+    let permission: PermissionMonitor
 
     @ObservationIgnored private let overlay: any OverlayPresenting
     @ObservationIgnored private let activation: any ActivationControlling
@@ -18,12 +19,14 @@ final class AppCoordinator {
         appState: AppState,
         settings: AppSettings,
         session: LockSession,
+        permission: PermissionMonitor,
         overlay: any OverlayPresenting,
         activation: any ActivationControlling
     ) {
         self.appState = appState
         self.settings = settings
         self.session = session
+        self.permission = permission
         self.overlay = overlay
         self.activation = activation
 
@@ -55,6 +58,7 @@ final class AppCoordinator {
             appState: AppState(),
             settings: AppSettings(),
             session: session,
+            permission: PermissionMonitor(checker: AccessibilityPermission()),
             overlay: OverlayController(session: session),
             activation: AppKitActivation()
         )
@@ -80,6 +84,14 @@ final class AppCoordinator {
         activation.activate()
     }
 
+    // MARK: Permission
+
+    /// Sends the user to System Settings and watches for the switch to flip.
+    func openPermissionSettings() {
+        permission.openSystemSettings()
+        permission.start()
+    }
+
     // MARK: Appearance
 
     func setAppearance(_ mode: AppearanceMode) {
@@ -91,6 +103,14 @@ final class AppCoordinator {
 
     func startCleaning() {
         guard appState.lockState == .idle else { return }
+
+        permission.refresh()
+        guard permission.isGranted else {
+            appState.needsPermission = true
+            return
+        }
+        appState.needsPermission = false
+
         appState.lockState = .locking
         appState.lastLockError = nil
         appState.lastEndReason = nil
