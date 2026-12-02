@@ -1,0 +1,93 @@
+{
+  "fill": {
+    "linear-gradient": [
+      "srgb:0.35686,0.57647,1.00000,1.00000",
+      "srgb:0.11765,0.30980,0.84706,1.00000"
+    ],
+    "orientation": {
+      "start": {
+        "x": 0.5,
+        "y": 0
+      },
+      "stop": {
+        "x": 0.5,
+        "y": 1
+      }
+    }
+  },
+  "groups": [
+    {
+      "name": "Face",
+      "layers": [
+        {
+          "image-name": "face.svg",
+          "name": "face"
+        }
+      ],
+      "shadow": {
+        "kind": "none",
+        "opacity": 0.5
+      },
+      "translucency": {
+        "enabled": false,
+        "value": 0.5
+      }
+    },
+    {
+      "name": "Keycap",
+      "layers": [
+        {
+          "image-name": "keycap.svg",
+          "name": "keycap"
+        }
+      ],
+      "shadow": {
+        "kind": "neutral",
+        "opacity": 0.5
+      },
+      "translucency": {
+        "enabled": false,
+        "value": 0.5
+      }
+    },
+    {
+      "name": "Tuft",
+      "layers": [
+        {
+          "image-name": "tuft.svg",
+          "name": "tuft"
+        }
+      ],
+      "shadow": {
+        "kind": "neutral",
+        "opacity": 0.5
+      },
+      "translucency": {
+        "enabled": true,
+        "value": 0.3
+      }
+    },
+    {
+      "name": "Bubbles",
+      "layers": [
+        {
+          "image-name": "bubbles.svg",
+          "name": "bubbles"
+        }
+      ],
+      "shadow": {
+        "kind": "none",
+        "opacity": 0.5
+      },
+      "translucency": {
+        "enabled": true,
+        "value": 0.5
+      }
+    }
+  ],
+  "supported-platforms": {
+    "squares": [
+      "macOS"
+    ]
+  }
+}

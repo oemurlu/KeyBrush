@@ -11,10 +11,8 @@ struct AboutSettingsView: View {
 
     var body: some View {
         VStack(spacing: 12) {
-            MascotPlaceholder()
-                .frame(width: 60, height: 60)
+            MascotView()
                 .frame(width: 88, height: 88)
-                .background(Color.brandTile, in: .rect(cornerRadius: 22))
 
             Text("KeyBrush")
                 .font(.title2.weight(.bold))

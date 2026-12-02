@@ -5,7 +5,6 @@ import SwiftUI
 extension Color {
     static let brandAccent = Color(light: 0x2563EB, dark: 0x3B7BFF)
     static let brandTile = Color(light: 0xE6EDFB, dark: 0x22304D)
-    static let brandKeycap = Color(light: 0xFFFFFF, dark: 0x2A2D35)
 
     /// "Nice work" banner after a clean.
     static let cleanBannerBackground = Color(light: 0xDDF3E4, dark: 0x1C3527)
