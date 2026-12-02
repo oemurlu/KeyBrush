@@ -9,13 +9,11 @@ struct AppCoordinatorTests {
         var activateCount = 0
         var terminateCount = 0
         var appearances: [AppearanceMode] = []
-        var relaunchCount = 0
 
         func setShowsInDock(_ showsInDock: Bool) { self.showsInDock.append(showsInDock) }
         func activate() { activateCount += 1 }
         func terminate() { terminateCount += 1 }
         func setAppearance(_ mode: AppearanceMode) { appearances.append(mode) }
-        func relaunch() { relaunchCount += 1 }
     }
 
     private let activation = FakeActivation()
@@ -57,35 +55,20 @@ struct AppCoordinatorTests {
 
     // MARK: Language
 
-    @Test func followingTheMacNeedsNoRestart() {
+    @Test func followsTheMacByDefault() {
         let coordinator = makeCoordinator()
 
         #expect(coordinator.displayLanguage == .turkish)
-        #expect(!coordinator.needsRestartForLanguage)
+        #expect(coordinator.locale == .current)
     }
 
-    @Test func pickingAnotherLanguageChangesViewsAndAsksForRestart() {
+    @Test func pickingAnotherLanguageChangesTheViewsLocale() {
         let coordinator = makeCoordinator()
 
         settings.language = .german
 
         #expect(coordinator.displayLanguage == .german)
         #expect(coordinator.locale.language.languageCode == .german)
-        #expect(coordinator.needsRestartForLanguage)
-
-        settings.language = .turkish
-        #expect(!coordinator.needsRestartForLanguage)
-    }
-
-    @Test func relaunchIsSkippedDuringALock() throws {
-        let coordinator = makeCoordinator()
-
-        coordinator.relaunchForLanguage()
-        #expect(activation.relaunchCount == 1)
-
-        coordinator.startCleaning()
-        coordinator.relaunchForLanguage()
-        #expect(activation.relaunchCount == 1)
     }
 
     // MARK: Window

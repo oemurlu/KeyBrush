@@ -1982,40 +1982,6 @@
         }
       }
     },
-    "Restart Now" : {
-      "localizations" : {
-        "tr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Şimdi Yeniden Başlat"
-          }
-        },
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Jetzt neu starten"
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Reiniciar ahora"
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Redémarrer"
-          }
-        },
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Reiniciar agora"
-          }
-        }
-      }
-    },
     "See-through blue" : {
       "localizations" : {
         "tr" : {
@@ -2426,40 +2392,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Essa foi a limpeza nº %lld."
-          }
-        }
-      }
-    },
-    "The menu bar and window titles change after a restart." : {
-      "localizations" : {
-        "tr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Menü çubuğu ve pencere başlıkları yeniden başlatınca değişir."
-          }
-        },
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Menüleiste und Fenstertitel ändern sich nach einem Neustart."
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "La barra de menús y los títulos de ventana cambian tras reiniciar."
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "La barre des menus et les titres des fenêtres changent après un redémarrage."
-          }
-        },
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "A barra de menus e os títulos das janelas mudam após reiniciar."
           }
         }
       }

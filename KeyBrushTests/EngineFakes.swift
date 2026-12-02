@@ -106,7 +106,6 @@ final class TestClock {
 }
 
 struct NoActivation: ActivationControlling {
-    func relaunch() {}
     func setShowsInDock(_ showsInDock: Bool) {}
     func activate() {}
     func terminate() {}

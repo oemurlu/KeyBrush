@@ -12,7 +12,7 @@ final class AppCoordinator {
     let permission: PermissionMonitor
     let touchID: any BiometricUnlocking
     let stats: CleanStats
-    /// The language this run started in. Menus and window titles stay in it until a relaunch.
+    /// The language this run started in. The app menu (built by macOS at launch) stays in it until the next launch.
     let launchLanguage: AppLanguage
 
     @ObservationIgnored private let overlay: any OverlayPresenting
@@ -100,17 +100,6 @@ final class AppCoordinator {
     /// Locale for the app's views. Keeps the Mac's region formats while the language is unchanged.
     var locale: Locale {
         displayLanguage == launchLanguage ? .current : Locale(identifier: displayLanguage.rawValue)
-    }
-
-    /// The views changed language, but menus and window titles need a relaunch to follow.
-    var needsRestartForLanguage: Bool {
-        displayLanguage != launchLanguage
-    }
-
-    /// Relaunches so menus and window titles use the new language. Not during a lock.
-    func relaunchForLanguage() {
-        guard !appState.isLocked else { return }
-        activation.relaunch()
     }
 
     // MARK: Main window
