@@ -19,7 +19,8 @@ struct CleanStatsTests {
     }
 
     @Test func messageNamesTheCleanNumber() {
-        #expect(CleanMessage.detail(forClean: 12) == "That was clean #12.")
+        #expect(CleanMessage.detail(forClean: 12, locale: Locale(identifier: "en")) == "That was clean #12.")
+        #expect(CleanMessage.detail(forClean: 12, locale: Locale(identifier: "de")) == "Das war Reinigung Nr. 12.")
     }
 
     @Test func headlineRotates() {
