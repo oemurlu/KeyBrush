@@ -23,6 +23,7 @@ struct MainView: View {
             }
         }
         .frame(width: 640, height: 440)
+        .animation(.default, value: coordinator.appState.finishedCleanNumber)
         .onAppear(perform: coordinator.mainWindowDidOpen)
         .onDisappear(perform: coordinator.mainWindowDidClose)
     }
@@ -32,6 +33,13 @@ struct MainView: View {
         @Bindable var settings = coordinator.settings
 
         return VStack(spacing: 0) {
+            if let number = coordinator.appState.finishedCleanNumber {
+                CleanBanner(number: number, onDismiss: coordinator.dismissCleanBanner)
+                    .padding(.horizontal, 24)
+                    .padding(.top, 8)
+                    .transition(.move(edge: .top).combined(with: .opacity))
+            }
+
             VStack(spacing: 18) {
                 MascotPlaceholder()
                     .frame(width: 64, height: 64)
@@ -103,6 +111,10 @@ struct MainView: View {
                     Label("Made by @oemurlu", systemImage: "chevron.left.forwardslash.chevron.right")
                 }
                 Spacer()
+                if coordinator.stats.count > 0 {
+                    Text("^[\(coordinator.stats.count) clean](inflect: true) so far")
+                }
+                Spacer()
                 Button("Options…") {
                     openSettings()
                     coordinator.auxiliaryWindowDidOpen()
@@ -132,7 +144,8 @@ struct MainView: View {
                 overlay: PreviewOverlay(),
                 activation: PreviewActivation(),
                 sounds: SilentSounds(),
-                touchID: NoTouchID()
+                touchID: NoTouchID(),
+                stats: CleanStats()
             )
         )
 }

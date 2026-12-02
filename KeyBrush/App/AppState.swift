@@ -10,6 +10,8 @@ final class AppState {
     var lastLockError: LockSessionError?
     /// Start was pressed but the permission is missing; the UI shows the permission screen.
     var needsPermission = false
+    /// The number of the clean that just ended, for the "nice work" banner. Cleared when dismissed.
+    var finishedCleanNumber: Int?
 
     var isLocked: Bool {
         lockState != .idle

@@ -7,6 +7,10 @@ extension Color {
     static let brandTile = Color(light: 0xE6EDFB, dark: 0x22304D)
     static let brandKeycap = Color(light: 0xFFFFFF, dark: 0x2A2D35)
 
+    /// "Nice work" banner after a clean.
+    static let cleanBannerBackground = Color(light: 0xDDF3E4, dark: 0x1C3527)
+    static let cleanBannerText = Color(light: 0x17602F, dark: 0x8FE3AE)
+
     /// Lock screen tint for the dimmed style: dark blue, see-through.
     static let lockTint = Color(red: 8 / 255, green: 22 / 255, blue: 56 / 255)
 
