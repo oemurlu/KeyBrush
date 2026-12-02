@@ -22,6 +22,13 @@ struct UnlockSettingsView: View {
             Section("Unlock early") {
                 Toggle("Hold the mouse button for 3 seconds", isOn: $settings.unlockWithPointerHold)
                 Toggle("Hold Left ⌘ + Right ⌘ for 3 seconds", isOn: $settings.unlockWithCommandHold)
+                Toggle(isOn: $settings.unlockWithTouchID) {
+                    Text("Unlock with Touch ID")
+                    if !coordinator.touchID.isAvailable {
+                        Text("Touch ID is not set up on this Mac.")
+                    }
+                }
+                .disabled(!coordinator.touchID.isAvailable)
             }
         }
         .formStyle(.grouped)

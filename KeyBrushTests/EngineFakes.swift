@@ -121,11 +121,13 @@ final class FakePermission: PermissionChecking {
 final class FakeOverlay: OverlayPresenting {
     private(set) var shownStyles: [ScreenStyle] = []
     private(set) var emptyTouchBarValues: [Bool] = []
+    private(set) var touchIDValues: [Bool] = []
     private(set) var hideCount = 0
 
-    func show(style: ScreenStyle, emptyTouchBar: Bool) {
+    func show(style: ScreenStyle, emptyTouchBar: Bool, showsTouchID: Bool) {
         shownStyles.append(style)
         emptyTouchBarValues.append(emptyTouchBar)
+        touchIDValues.append(showsTouchID)
     }
     func hide() { hideCount += 1 }
 }
@@ -135,5 +137,26 @@ final class FakeSounds: SoundPlaying {
 
     func play(_ cue: SoundCue) {
         played.append(cue)
+    }
+}
+
+final class FakeTouchID: BiometricUnlocking {
+    var isAvailable = false
+    private(set) var beginCount = 0
+    private(set) var cancelCount = 0
+    private var onSuccess: (@MainActor () -> Void)?
+
+    func begin(onSuccess: @escaping @MainActor () -> Void) {
+        beginCount += 1
+        self.onSuccess = onSuccess
+    }
+
+    func cancel() {
+        cancelCount += 1
+        onSuccess = nil
+    }
+
+    func succeed() {
+        onSuccess?()
     }
 }
