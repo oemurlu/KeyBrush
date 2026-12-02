@@ -8,6 +8,8 @@ final class AppState {
     var lastEndReason: LockEndReason?
     /// Why the last lock could not start, if it failed.
     var lastLockError: LockSessionError?
+    /// Start was pressed but the permission is missing; the UI shows the permission screen.
+    var needsPermission = false
 
     var isLocked: Bool {
         lockState != .idle

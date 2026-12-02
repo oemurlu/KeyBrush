@@ -21,6 +21,7 @@ struct AppCoordinatorTests {
     private let hotKeys = FakeHotKeys()
     private let overlay = FakeOverlay()
     private let safetyTimer = FakeSafetyTimer()
+    private let permission = FakePermission()
     private let settings = AppSettings(defaults: UserDefaults(suiteName: "AppCoordinatorTests-\(UUID().uuidString)")!)
 
     private func makeCoordinator() -> AppCoordinator {
@@ -35,6 +36,7 @@ struct AppCoordinatorTests {
             appState: AppState(),
             settings: settings,
             session: session,
+            permission: PermissionMonitor(checker: permission),
             overlay: overlay,
             activation: activation
         )
@@ -189,6 +191,40 @@ struct AppCoordinatorTests {
 
         #expect(coordinator.appState.lastLockError == .nothingToLock)
         #expect(coordinator.appState.lockState == .idle)
+    }
+
+    // MARK: Permission
+
+    @Test func missingPermissionShowsSetupInsteadOfLocking() {
+        permission.isGranted = false
+        let coordinator = makeCoordinator()
+
+        coordinator.startCleaning()
+
+        #expect(coordinator.appState.needsPermission)
+        #expect(coordinator.appState.lockState == .idle)
+        #expect(blocker.startCount == 0)
+    }
+
+    @Test func grantingPermissionLetsTheNextStartLock() {
+        permission.isGranted = false
+        let coordinator = makeCoordinator()
+        coordinator.startCleaning()
+
+        permission.isGranted = true
+        coordinator.startCleaning()
+
+        #expect(!coordinator.appState.needsPermission)
+        #expect(coordinator.appState.lockState == .locked)
+    }
+
+    @Test func openPermissionSettingsOpensSystemSettings() {
+        let coordinator = makeCoordinator()
+
+        coordinator.openPermissionSettings()
+        coordinator.permission.stop()
+
+        #expect(permission.openCount == 1)
     }
 
     @Test func appliesTheSavedAppearanceAtLaunch() {

@@ -111,6 +111,13 @@ struct NoActivation: ActivationControlling {
     func setAppearance(_ mode: AppearanceMode) {}
 }
 
+final class FakePermission: PermissionChecking {
+    var isGranted = true
+    private(set) var openCount = 0
+
+    func openSystemSettings() { openCount += 1 }
+}
+
 final class FakeOverlay: OverlayPresenting {
     private(set) var shownStyles: [ScreenStyle] = []
     private(set) var emptyTouchBarValues: [Bool] = []

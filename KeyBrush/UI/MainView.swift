@@ -58,7 +58,15 @@ struct MainView: View {
                     .foregroundStyle(.secondary)
                     .multilineTextAlignment(.center)
 
-                if let error = coordinator.appState.lastLockError {
+                if coordinator.appState.needsPermission && !coordinator.permission.isGranted {
+                    // Temporary until the setup flow (#18) exists.
+                    VStack(spacing: 6) {
+                        Label("KeyBrush needs permission to lock the keyboard and mouse.", systemImage: "lock.shield")
+                            .foregroundStyle(.orange)
+                        Button("Open System Settings", action: coordinator.openPermissionSettings)
+                    }
+                    .font(.footnote)
+                } else if let error = coordinator.appState.lastLockError {
                     Label(LockErrorText.message(for: error), systemImage: "exclamationmark.triangle")
                         .font(.footnote)
                         .foregroundStyle(.orange)
@@ -103,6 +111,7 @@ struct MainView: View {
                     hotKeys: CGSSystemHotKeys(),
                     presentation: KioskPresentation()
                 ),
+                permission: PermissionMonitor(checker: AccessibilityPermission()),
                 overlay: PreviewOverlay(),
                 activation: PreviewActivation()
             )
