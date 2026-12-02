@@ -1,92 +1,83 @@
 {
-  "fill": {
-    "linear-gradient": [
+  "fill" : {
+    "linear-gradient" : [
       "srgb:0.35686,0.57647,1.00000,1.00000",
       "srgb:0.11765,0.30980,0.84706,1.00000"
-    ],
-    "orientation": {
-      "start": {
-        "x": 0.5,
-        "y": 0
-      },
-      "stop": {
-        "x": 0.5,
-        "y": 1
-      }
-    }
+    ]
   },
-  "groups": [
+  "groups" : [
     {
-      "name": "Face",
-      "layers": [
+      "layers" : [
         {
-          "image-name": "face.svg",
-          "name": "face"
+          "hidden" : false,
+          "image-name" : "face.svg",
+          "name" : "face"
         }
       ],
-      "shadow": {
-        "kind": "none",
-        "opacity": 0.5
+      "name" : "Face",
+      "shadow" : {
+        "kind" : "none",
+        "opacity" : 0.5
       },
-      "translucency": {
-        "enabled": false,
-        "value": 0.5
+      "translucency" : {
+        "enabled" : false,
+        "value" : 0.5
       }
     },
     {
-      "name": "Keycap",
-      "layers": [
+      "layers" : [
         {
-          "image-name": "keycap.svg",
-          "name": "keycap"
+          "image-name" : "keycap.svg",
+          "name" : "keycap"
         }
       ],
-      "shadow": {
-        "kind": "neutral",
-        "opacity": 0.5
+      "name" : "Keycap",
+      "shadow" : {
+        "kind" : "neutral",
+        "opacity" : 0.5
       },
-      "translucency": {
-        "enabled": false,
-        "value": 0.5
+      "translucency" : {
+        "enabled" : false,
+        "value" : 0.5
       }
     },
     {
-      "name": "Tuft",
-      "layers": [
+      "layers" : [
         {
-          "image-name": "tuft.svg",
-          "name": "tuft"
+          "image-name" : "tuft.svg",
+          "name" : "tuft"
         }
       ],
-      "shadow": {
-        "kind": "neutral",
-        "opacity": 0.5
+      "name" : "Tuft",
+      "shadow" : {
+        "kind" : "neutral",
+        "opacity" : 0.5
       },
-      "translucency": {
-        "enabled": true,
-        "value": 0.3
+      "translucency" : {
+        "enabled" : true,
+        "value" : 0.3
       }
     },
     {
-      "name": "Bubbles",
-      "layers": [
+      "layers" : [
         {
-          "image-name": "bubbles.svg",
-          "name": "bubbles"
+          "image-name" : "bubbles.svg",
+          "name" : "bubbles"
         }
       ],
-      "shadow": {
-        "kind": "none",
-        "opacity": 0.5
+      "name" : "Bubbles",
+      "shadow" : {
+        "kind" : "none",
+        "opacity" : 0.5
       },
-      "translucency": {
-        "enabled": true,
-        "value": 0.5
+      "translucency" : {
+        "enabled" : true,
+        "value" : 0.5
       }
     }
   ],
-  "supported-platforms": {
-    "squares": [
+  "supported-platforms" : {
+    "squares" : [
       "macOS"
     ]
   }
