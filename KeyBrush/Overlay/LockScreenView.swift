@@ -113,7 +113,7 @@ private struct UnlockMethodList: View {
 
 /// One unlock method, drawn like a key.
 private struct UnlockChip: View {
-    let text: String
+    let text: LocalizedStringKey
 
     var body: some View {
         Text(text)
