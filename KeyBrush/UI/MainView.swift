@@ -79,6 +79,8 @@ struct MainView: View {
                     .prominentButtonStyle()
                     .tint(.brandAccent)
                     .keyboardShortcut(.defaultAction)
+                    // New button per language, so the glass matches the new title's width.
+                    .id(locale.identifier)
                 }
 
                 Text("Unlock early: hold the mouse button or Left ⌘ + Right ⌘ for 3 seconds.")

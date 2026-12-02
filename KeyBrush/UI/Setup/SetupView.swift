@@ -3,6 +3,7 @@ import SwiftUI
 /// First-launch setup flow (approved design A), shown inside the main window.
 struct SetupView: View {
     @State private var model: SetupViewModel
+    @Environment(\.locale) private var locale
 
     init(model: SetupViewModel) {
         _model = State(initialValue: model)
@@ -48,9 +49,9 @@ struct SetupView: View {
                     .controlSize(.large)
                     .disabled(!model.canContinue)
                     .keyboardShortcut(.defaultAction)
-                    // A new button for each title: on macOS 26 the glass highlight
-                    // otherwise keeps the width of the previous, shorter title.
-                    .id("\(model.step)-\(model.practiceCompleted)")
+                    // A new button for each title (step or language): on macOS 26 the glass
+                    // highlight otherwise keeps the width of the previous title.
+                    .id("\(model.step)-\(model.practiceCompleted)-\(locale.identifier)")
             }
             .padding(.horizontal, 24)
             .frame(height: 64)
