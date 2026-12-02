@@ -75,7 +75,7 @@ struct MainView: View {
                             .padding(.horizontal, 20)
                     }
                     .controlSize(.extraLarge)
-                    .buttonStyle(.borderedProminent)
+                    .prominentButtonStyle()
                     .tint(.brandAccent)
                     .keyboardShortcut(.defaultAction)
                 }
