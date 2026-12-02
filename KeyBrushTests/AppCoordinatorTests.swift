@@ -22,6 +22,7 @@ struct AppCoordinatorTests {
     private let overlay = FakeOverlay()
     private let safetyTimer = FakeSafetyTimer()
     private let permission = FakePermission()
+    private let sounds = FakeSounds()
     private let settings = AppSettings(defaults: UserDefaults(suiteName: "AppCoordinatorTests-\(UUID().uuidString)")!)
 
     private func makeCoordinator() -> AppCoordinator {
@@ -38,7 +39,8 @@ struct AppCoordinatorTests {
             session: session,
             permission: PermissionMonitor(checker: permission),
             overlay: overlay,
-            activation: activation
+            activation: activation,
+            sounds: sounds
         )
     }
 
@@ -114,6 +116,34 @@ struct AppCoordinatorTests {
         #expect(coordinator.appState.lastEndReason == .stopped)
         #expect(!hotKeys.isDisabled)
         #expect(overlay.hideCount == 1)
+    }
+
+    @Test func playsSoundsOnLockAndUnlock() {
+        let coordinator = makeCoordinator()
+
+        coordinator.startCleaning()
+        coordinator.stopCleaning()
+
+        #expect(sounds.played == [.lock, .unlock])
+    }
+
+    @Test func staysQuietWhenSoundsAreOff() {
+        settings.playsSounds = false
+        let coordinator = makeCoordinator()
+
+        coordinator.startCleaning()
+        coordinator.stopCleaning()
+
+        #expect(sounds.played.isEmpty)
+    }
+
+    @Test func noSoundWhenTheLockFailsToStart() {
+        blocker.startError = .tapCreationFailed
+        let coordinator = makeCoordinator()
+
+        coordinator.startCleaning()
+
+        #expect(sounds.played.isEmpty)
     }
 
     @Test func lockEndingOnItsOwnReturnsToIdle() {

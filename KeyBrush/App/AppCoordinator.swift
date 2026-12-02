@@ -13,6 +13,7 @@ final class AppCoordinator {
 
     @ObservationIgnored private let overlay: any OverlayPresenting
     @ObservationIgnored private let activation: any ActivationControlling
+    @ObservationIgnored private let sounds: any SoundPlaying
     @ObservationIgnored private var terminationObserver: (any NSObjectProtocol)?
 
     init(
@@ -21,7 +22,8 @@ final class AppCoordinator {
         session: LockSession,
         permission: PermissionMonitor,
         overlay: any OverlayPresenting,
-        activation: any ActivationControlling
+        activation: any ActivationControlling,
+        sounds: any SoundPlaying
     ) {
         self.appState = appState
         self.settings = settings
@@ -29,6 +31,7 @@ final class AppCoordinator {
         self.permission = permission
         self.overlay = overlay
         self.activation = activation
+        self.sounds = sounds
 
         activation.setAppearance(settings.appearance)
 
@@ -60,7 +63,8 @@ final class AppCoordinator {
             session: session,
             permission: PermissionMonitor(checker: AccessibilityPermission()),
             overlay: OverlayController(session: session),
-            activation: AppKitActivation()
+            activation: AppKitActivation(),
+            sounds: SystemSoundPlayer()
         )
         coordinator.appDidLaunch()
         return coordinator
@@ -151,6 +155,7 @@ final class AppCoordinator {
             )
             overlay.show(style: settings.screenStyle, emptyTouchBar: policy.touchBar)
             appState.lockState = .locked
+            playSound(.lock)
         } catch {
             appState.lockState = .idle
             appState.lastLockError = error
@@ -177,6 +182,12 @@ final class AppCoordinator {
         overlay.hide()
         appState.lockState = .idle
         appState.lastEndReason = reason
+        playSound(.unlock)
+    }
+
+    private func playSound(_ cue: SoundCue) {
+        guard settings.playsSounds else { return }
+        sounds.play(cue)
     }
 
     // MARK: App

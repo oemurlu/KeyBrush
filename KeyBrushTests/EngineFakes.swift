@@ -129,3 +129,11 @@ final class FakeOverlay: OverlayPresenting {
     }
     func hide() { hideCount += 1 }
 }
+
+final class FakeSounds: SoundPlaying {
+    private(set) var played: [SoundCue] = []
+
+    func play(_ cue: SoundCue) {
+        played.append(cue)
+    }
+}

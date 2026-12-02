@@ -17,6 +17,7 @@ final class AppSettings {
         static let unlockWithPointerHold = "unlockWithPointerHold"
         static let unlockWithCommandHold = "unlockWithCommandHold"
         static let hasCompletedSetup = "hasCompletedSetup"
+        static let playsSounds = "playsSounds"
     }
 
     /// Allowed values for `autoUnlockSeconds`. A lock always ends on its own, so there is no "off".
@@ -66,6 +67,11 @@ final class AppSettings {
         didSet { defaults.set(unlockWithCommandHold, forKey: Key.unlockWithCommandHold) }
     }
 
+    /// Play a short sound when a lock starts and ends.
+    var playsSounds: Bool {
+        didSet { defaults.set(playsSounds, forKey: Key.playsSounds) }
+    }
+
     /// The first-launch setup flow was finished once.
     var hasCompletedSetup: Bool {
         didSet { defaults.set(hasCompletedSetup, forKey: Key.hasCompletedSetup) }
@@ -84,5 +90,6 @@ final class AppSettings {
         unlockWithPointerHold = defaults.object(forKey: Key.unlockWithPointerHold) as? Bool ?? true
         unlockWithCommandHold = defaults.object(forKey: Key.unlockWithCommandHold) as? Bool ?? true
         hasCompletedSetup = defaults.object(forKey: Key.hasCompletedSetup) as? Bool ?? false
+        playsSounds = defaults.object(forKey: Key.playsSounds) as? Bool ?? true
     }
 }
