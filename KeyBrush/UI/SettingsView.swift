@@ -1,26 +1,25 @@
 import SwiftUI
 
-/// Settings window. For now only the appearance; the full options (#15) come after their design is picked.
+/// Settings window (approved layout A): toolbar tabs.
 struct SettingsView: View {
     @Environment(AppCoordinator.self) private var coordinator
 
     var body: some View {
-        @Bindable var settings = coordinator.settings
-
-        Form {
-            Picker("Appearance", selection: $settings.appearance) {
-                Text("Match the Mac").tag(AppearanceMode.system)
-                Text("Light").tag(AppearanceMode.light)
-                Text("Dark").tag(AppearanceMode.dark)
+        TabView {
+            Tab("General", systemImage: "gearshape") {
+                GeneralSettingsView()
             }
-            .pickerStyle(.radioGroup)
+            Tab("What to Lock", systemImage: "keyboard") {
+                LockSettingsView()
+            }
+            Tab("Unlocking", systemImage: "lock.open") {
+                UnlockSettingsView()
+            }
+            Tab("About", systemImage: "info.circle") {
+                AboutSettingsView()
+            }
         }
-        .formStyle(.grouped)
-        .frame(width: 420)
-        .fixedSize()
+        .frame(width: 520)
         .onAppear(perform: coordinator.auxiliaryWindowDidOpen)
-        .onChange(of: settings.appearance) { _, mode in
-            coordinator.setAppearance(mode)
-        }
     }
 }

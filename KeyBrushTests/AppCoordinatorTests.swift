@@ -147,6 +147,50 @@ struct AppCoordinatorTests {
         #expect(blocker.startCount == 0)
     }
 
+    @Test func launchToCleanStartsALockAfterLaunch() async throws {
+        settings.launchToClean = true
+        let coordinator = makeCoordinator()
+
+        coordinator.appDidLaunch(delay: .milliseconds(10))
+        for _ in 0..<50 where coordinator.appState.lockState == .idle {
+            try await Task.sleep(for: .milliseconds(10))
+        }
+
+        #expect(coordinator.appState.lockState == .locked)
+    }
+
+    @Test func noLockAtLaunchByDefault() async throws {
+        let coordinator = makeCoordinator()
+
+        coordinator.appDidLaunch(delay: .milliseconds(10))
+        try await Task.sleep(for: .milliseconds(100))
+
+        #expect(coordinator.appState.lockState == .idle)
+        #expect(blocker.startCount == 0)
+    }
+
+    @Test func unlockMethodSettingsReachTheDetector() {
+        settings.unlockWithPointerHold = false
+        let coordinator = makeCoordinator()
+
+        coordinator.startCleaning()
+
+        #expect(blocker.lastDetector?.allowsPointerHold == false)
+        #expect(blocker.lastDetector?.allowsCommandHold == true)
+    }
+
+    @Test func nothingToLockShowsAnError() {
+        settings.lockKeyboard = false
+        settings.lockPointer = false
+        settings.lockTouchBar = false
+        let coordinator = makeCoordinator()
+
+        coordinator.startCleaning()
+
+        #expect(coordinator.appState.lastLockError == .nothingToLock)
+        #expect(coordinator.appState.lockState == .idle)
+    }
+
     @Test func appliesTheSavedAppearanceAtLaunch() {
         settings.appearance = .dark
 
