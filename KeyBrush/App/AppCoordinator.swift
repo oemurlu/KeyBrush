@@ -11,6 +11,7 @@ final class AppCoordinator {
     let session: LockSession
     let permission: PermissionMonitor
     let touchID: any BiometricUnlocking
+    let stats: CleanStats
 
     @ObservationIgnored private let overlay: any OverlayPresenting
     @ObservationIgnored private let activation: any ActivationControlling
@@ -25,7 +26,8 @@ final class AppCoordinator {
         overlay: any OverlayPresenting,
         activation: any ActivationControlling,
         sounds: any SoundPlaying,
-        touchID: any BiometricUnlocking
+        touchID: any BiometricUnlocking,
+        stats: CleanStats
     ) {
         self.appState = appState
         self.settings = settings
@@ -35,6 +37,7 @@ final class AppCoordinator {
         self.activation = activation
         self.sounds = sounds
         self.touchID = touchID
+        self.stats = stats
 
         activation.setAppearance(settings.appearance)
 
@@ -68,7 +71,8 @@ final class AppCoordinator {
             overlay: OverlayController(session: session),
             activation: AppKitActivation(),
             sounds: SystemSoundPlayer(),
-            touchID: TouchIDUnlock()
+            touchID: TouchIDUnlock(),
+            stats: CleanStats()
         )
         coordinator.appDidLaunch()
         return coordinator
@@ -138,6 +142,7 @@ final class AppCoordinator {
 
         appState.lockState = .locking
         appState.lastLockError = nil
+        appState.finishedCleanNumber = nil
         appState.lastEndReason = nil
 
         let policy = LockPolicy(
@@ -193,7 +198,15 @@ final class AppCoordinator {
         overlay.hide()
         appState.lockState = .idle
         appState.lastEndReason = reason
+        if reason != .failed {
+            appState.finishedCleanNumber = stats.recordClean()
+        }
         playSound(.unlock)
+    }
+
+    /// The user closed the "nice work" banner.
+    func dismissCleanBanner() {
+        appState.finishedCleanNumber = nil
     }
 
     private func playSound(_ cue: SoundCue) {

@@ -24,6 +24,7 @@ struct AppCoordinatorTests {
     private let permission = FakePermission()
     private let sounds = FakeSounds()
     private let touchID = FakeTouchID()
+    private let stats = CleanStats(defaults: UserDefaults(suiteName: "CleanStats-\(UUID().uuidString)")!)
     private let settings = AppSettings(defaults: UserDefaults(suiteName: "AppCoordinatorTests-\(UUID().uuidString)")!)
 
     private func makeCoordinator() -> AppCoordinator {
@@ -42,7 +43,8 @@ struct AppCoordinatorTests {
             overlay: overlay,
             activation: activation,
             sounds: sounds,
-            touchID: touchID
+            touchID: touchID,
+            stats: stats
         )
     }
 
@@ -191,6 +193,46 @@ struct AppCoordinatorTests {
         coordinator.stopCleaning()
 
         #expect(touchID.cancelCount >= 1)
+    }
+
+    @Test func finishedCleanIsCountedAndShown() {
+        let coordinator = makeCoordinator()
+
+        coordinator.startCleaning()
+        coordinator.stopCleaning()
+
+        #expect(stats.count == 1)
+        #expect(coordinator.appState.finishedCleanNumber == 1)
+    }
+
+    @Test func startingAgainHidesTheBanner() {
+        let coordinator = makeCoordinator()
+        coordinator.startCleaning()
+        coordinator.stopCleaning()
+
+        coordinator.startCleaning()
+
+        #expect(coordinator.appState.finishedCleanNumber == nil)
+    }
+
+    @Test func dismissingHidesTheBannerButKeepsTheCount() {
+        let coordinator = makeCoordinator()
+        coordinator.startCleaning()
+        coordinator.stopCleaning()
+
+        coordinator.dismissCleanBanner()
+
+        #expect(coordinator.appState.finishedCleanNumber == nil)
+        #expect(stats.count == 1)
+    }
+
+    @Test func lockThatFailedToStartIsNotCounted() {
+        blocker.startError = .tapCreationFailed
+        let coordinator = makeCoordinator()
+
+        coordinator.startCleaning()
+
+        #expect(stats.count == 0)
     }
 
     @Test func lockEndingOnItsOwnReturnsToIdle() {
