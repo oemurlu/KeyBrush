@@ -41,10 +41,8 @@ struct MainView: View {
             }
 
             VStack(spacing: 18) {
-                MascotPlaceholder()
-                    .frame(width: 64, height: 64)
+                MascotView()
                     .frame(width: 96, height: 96)
-                    .background(Color.brandTile, in: .rect(cornerRadius: 24))
 
                 VStack(spacing: 6) {
                     Text(coordinator.appState.isLocked ? "Cleaning…" : "Ready to clean")

@@ -4,10 +4,8 @@ import SwiftUI
 struct SetupWelcomeView: View {
     var body: some View {
         VStack(spacing: 16) {
-            MascotPlaceholder()
-                .frame(width: 70, height: 70)
+            MascotView()
                 .frame(width: 104, height: 104)
-                .background(Color.brandTile, in: .rect(cornerRadius: 26))
 
             Text("Welcome to KeyBrush")
                 .font(.title.weight(.bold))

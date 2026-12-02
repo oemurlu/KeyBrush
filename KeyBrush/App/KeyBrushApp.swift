@@ -19,9 +19,18 @@ struct KeyBrushApp: App {
                 .environment(loginItem)
         }
 
-        MenuBarExtra("KeyBrush", systemImage: coordinator.appState.isLocked ? "lock.fill" : "keyboard") {
+        MenuBarExtra {
             MenuBarMenu()
                 .environment(coordinator)
+        } label: {
+            Group {
+                if coordinator.appState.isLocked {
+                    Image(systemName: "lock.fill")
+                } else {
+                    Image(.menuBarIcon)
+                }
+            }
+            .accessibilityLabel("KeyBrush")
         }
     }
 }
