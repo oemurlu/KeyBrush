@@ -121,13 +121,13 @@ final class FakePermission: PermissionChecking {
 final class FakeOverlay: OverlayPresenting {
     private(set) var shownStyles: [ScreenStyle] = []
     private(set) var emptyTouchBarValues: [Bool] = []
-    private(set) var touchIDValues: [Bool] = []
+    private(set) var unlockMethodValues: [UnlockMethods] = []
     private(set) var hideCount = 0
 
-    func show(style: ScreenStyle, emptyTouchBar: Bool, showsTouchID: Bool) {
+    func show(style: ScreenStyle, emptyTouchBar: Bool, unlockMethods: UnlockMethods) {
         shownStyles.append(style)
         emptyTouchBarValues.append(emptyTouchBar)
-        touchIDValues.append(showsTouchID)
+        unlockMethodValues.append(unlockMethods)
     }
     func hide() { hideCount += 1 }
 }

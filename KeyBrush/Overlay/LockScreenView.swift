@@ -5,7 +5,7 @@ import SwiftUI
 struct LockScreenView: View {
     let session: LockSession
     let style: ScreenStyle
-    var showsTouchID = false
+    var unlockMethods = UnlockMethods.holdMethods
 
     var body: some View {
         ZStack {
@@ -18,20 +18,7 @@ struct LockScreenView: View {
 
                 UnlockProgressRing(progress: session.unlockProgress)
 
-                VStack(spacing: 10) {
-                    Text("To unlock, hold for 3 seconds")
-                        .foregroundStyle(.white.opacity(0.85))
-                    HStack(spacing: 10) {
-                        UnlockChip(text: "Mouse button")
-                        Text("or")
-                            .foregroundStyle(.white.opacity(0.8))
-                        UnlockChip(text: "Left ⌘ + Right ⌘")
-                    }
-                    if showsTouchID {
-                        Label("Or touch Touch ID", systemImage: "touchid")
-                            .foregroundStyle(.white.opacity(0.85))
-                    }
-                }
+                UnlockMethodList(methods: unlockMethods)
 
                 Rectangle()
                     .fill(.white.opacity(0.16))
@@ -44,9 +31,8 @@ struct LockScreenView: View {
             .padding(.top, 40)
             .padding(.bottom, 34)
             .frame(width: 500)
-            .background(Color.lockTint.opacity(0.45), in: .rect(cornerRadius: 28))
-            .background(.ultraThinMaterial.opacity(style == .black ? 0 : 1), in: .rect(cornerRadius: 28))
-            .overlay(RoundedRectangle(cornerRadius: 28).strokeBorder(.white.opacity(0.22)))
+            .background { cardBackground }
+            .overlay(RoundedRectangle(cornerRadius: 28).strokeBorder(.white.opacity(style == .black ? 0.14 : 0.22)))
             .environment(\.colorScheme, .dark)
 
             VStack {
@@ -57,12 +43,59 @@ struct LockScreenView: View {
         }
     }
 
+    /// Dimmed: blue tinted glass over the desktop. Black: a plain dark gray card,
+    /// so nothing blue or blurred sits on the black screen.
+    @ViewBuilder
+    private var cardBackground: some View {
+        let shape = RoundedRectangle(cornerRadius: 28)
+        switch style {
+        case .dimmed:
+            shape.fill(Color.lockTint.opacity(0.45))
+                .background(.ultraThinMaterial, in: shape)
+        case .black:
+            shape.fill(Color.white.opacity(0.07))
+        }
+    }
+
     /// Dimmed: see-through dark blue, the desktop stays visible. Black: fully black so dust is easy to see.
     @ViewBuilder
     private var background: some View {
         switch style {
         case .dimmed: Color.lockTint.opacity(0.55)
         case .black: Color.black
+        }
+    }
+}
+
+/// The early-unlock methods that are turned on. Nothing is listed when all are off:
+/// the countdown below already says the lock ends on its own.
+private struct UnlockMethodList: View {
+    let methods: UnlockMethods
+
+    var body: some View {
+        if methods.hasHoldMethod || methods.touchID {
+            VStack(spacing: 10) {
+                if methods.hasHoldMethod {
+                    Text("To unlock, hold for 3 seconds")
+                        .foregroundStyle(.white.opacity(0.85))
+                    HStack(spacing: 10) {
+                        if methods.pointerHold {
+                            UnlockChip(text: "Mouse button")
+                        }
+                        if methods.pointerHold && methods.commandHold {
+                            Text("or")
+                                .foregroundStyle(.white.opacity(0.8))
+                        }
+                        if methods.commandHold {
+                            UnlockChip(text: "Left ⌘ + Right ⌘")
+                        }
+                    }
+                }
+                if methods.touchID {
+                    Label(methods.hasHoldMethod ? "Or touch Touch ID" : "To unlock, touch Touch ID", systemImage: "touchid")
+                        .foregroundStyle(.white.opacity(0.85))
+                }
+            }
         }
     }
 }

@@ -8,7 +8,7 @@ final class OverlayController: OverlayPresenting {
     private var windows: [OverlayWindow] = []
     private var style: ScreenStyle = .dimmed
     private var emptyTouchBar = true
-    private var showsTouchID = false
+    private var unlockMethods = UnlockMethods.holdMethods
     private var screenObserver: (any NSObjectProtocol)?
 
     init(session: LockSession) {
@@ -24,10 +24,10 @@ final class OverlayController: OverlayPresenting {
         !windows.isEmpty
     }
 
-    func show(style: ScreenStyle, emptyTouchBar: Bool, showsTouchID: Bool) {
+    func show(style: ScreenStyle, emptyTouchBar: Bool, unlockMethods: UnlockMethods) {
         self.style = style
         self.emptyTouchBar = emptyTouchBar
-        self.showsTouchID = showsTouchID
+        self.unlockMethods = unlockMethods
         buildWindows()
         cursor.hide()
 
@@ -59,7 +59,7 @@ final class OverlayController: OverlayPresenting {
         windows = NSScreen.screens.map { screen in
             OverlayWindow(
                 screen: screen,
-                rootView: LockScreenView(session: session, style: style, showsTouchID: showsTouchID),
+                rootView: LockScreenView(session: session, style: style, unlockMethods: unlockMethods),
                 showsEmptyTouchBar: emptyTouchBar
             )
         }

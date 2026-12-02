@@ -150,6 +150,16 @@ struct AppCoordinatorTests {
         #expect(sounds.played.isEmpty)
     }
 
+    @Test func lockScreenListsOnlyEnabledHoldMethods() {
+        settings.unlockWithPointerHold = false
+        settings.unlockWithCommandHold = true
+        let coordinator = makeCoordinator()
+
+        coordinator.startCleaning()
+
+        #expect(overlay.unlockMethodValues == [UnlockMethods(pointerHold: false, commandHold: true, touchID: false)])
+    }
+
     @Test func touchIDIsOffByDefault() {
         touchID.isAvailable = true
         let coordinator = makeCoordinator()
@@ -157,7 +167,7 @@ struct AppCoordinatorTests {
         coordinator.startCleaning()
 
         #expect(touchID.beginCount == 0)
-        #expect(overlay.touchIDValues == [false])
+        #expect(overlay.unlockMethodValues.map(\.touchID) == [false])
     }
 
     @Test func touchIDUnlocksWhenTurnedOn() {
@@ -166,7 +176,7 @@ struct AppCoordinatorTests {
         let coordinator = makeCoordinator()
 
         coordinator.startCleaning()
-        #expect(overlay.touchIDValues == [true])
+        #expect(overlay.unlockMethodValues.map(\.touchID) == [true])
         touchID.succeed()
 
         #expect(coordinator.appState.lockState == .idle)
@@ -181,7 +191,7 @@ struct AppCoordinatorTests {
         coordinator.startCleaning()
 
         #expect(touchID.beginCount == 0)
-        #expect(overlay.touchIDValues == [false])
+        #expect(overlay.unlockMethodValues.map(\.touchID) == [false])
     }
 
     @Test func touchIDStopsWaitingWhenTheLockEnds() {
