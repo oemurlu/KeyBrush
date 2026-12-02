@@ -5,6 +5,7 @@ import SwiftUI
 struct LockScreenView: View {
     let session: LockSession
     let style: ScreenStyle
+    var showsTouchID = false
 
     var body: some View {
         ZStack {
@@ -25,6 +26,10 @@ struct LockScreenView: View {
                         Text("or")
                             .foregroundStyle(.white.opacity(0.8))
                         UnlockChip(text: "Left ⌘ + Right ⌘")
+                    }
+                    if showsTouchID {
+                        Label("Or touch Touch ID", systemImage: "touchid")
+                            .foregroundStyle(.white.opacity(0.85))
                     }
                 }
 

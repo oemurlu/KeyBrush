@@ -23,6 +23,7 @@ struct AppCoordinatorTests {
     private let safetyTimer = FakeSafetyTimer()
     private let permission = FakePermission()
     private let sounds = FakeSounds()
+    private let touchID = FakeTouchID()
     private let settings = AppSettings(defaults: UserDefaults(suiteName: "AppCoordinatorTests-\(UUID().uuidString)")!)
 
     private func makeCoordinator() -> AppCoordinator {
@@ -40,7 +41,8 @@ struct AppCoordinatorTests {
             permission: PermissionMonitor(checker: permission),
             overlay: overlay,
             activation: activation,
-            sounds: sounds
+            sounds: sounds,
+            touchID: touchID
         )
     }
 
@@ -144,6 +146,51 @@ struct AppCoordinatorTests {
         coordinator.startCleaning()
 
         #expect(sounds.played.isEmpty)
+    }
+
+    @Test func touchIDIsOffByDefault() {
+        touchID.isAvailable = true
+        let coordinator = makeCoordinator()
+
+        coordinator.startCleaning()
+
+        #expect(touchID.beginCount == 0)
+        #expect(overlay.touchIDValues == [false])
+    }
+
+    @Test func touchIDUnlocksWhenTurnedOn() {
+        touchID.isAvailable = true
+        settings.unlockWithTouchID = true
+        let coordinator = makeCoordinator()
+
+        coordinator.startCleaning()
+        #expect(overlay.touchIDValues == [true])
+        touchID.succeed()
+
+        #expect(coordinator.appState.lockState == .idle)
+        #expect(coordinator.appState.lastEndReason == .unlockedByUser)
+    }
+
+    @Test func touchIDIsSkippedWhenNotSetUp() {
+        touchID.isAvailable = false
+        settings.unlockWithTouchID = true
+        let coordinator = makeCoordinator()
+
+        coordinator.startCleaning()
+
+        #expect(touchID.beginCount == 0)
+        #expect(overlay.touchIDValues == [false])
+    }
+
+    @Test func touchIDStopsWaitingWhenTheLockEnds() {
+        touchID.isAvailable = true
+        settings.unlockWithTouchID = true
+        let coordinator = makeCoordinator()
+
+        coordinator.startCleaning()
+        coordinator.stopCleaning()
+
+        #expect(touchID.cancelCount >= 1)
     }
 
     @Test func lockEndingOnItsOwnReturnsToIdle() {

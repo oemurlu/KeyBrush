@@ -131,7 +131,8 @@ struct MainView: View {
                 permission: PermissionMonitor(checker: AccessibilityPermission()),
                 overlay: PreviewOverlay(),
                 activation: PreviewActivation(),
-                sounds: SilentSounds()
+                sounds: SilentSounds(),
+                touchID: NoTouchID()
             )
         )
 }

@@ -18,6 +18,7 @@ final class AppSettings {
         static let unlockWithCommandHold = "unlockWithCommandHold"
         static let hasCompletedSetup = "hasCompletedSetup"
         static let playsSounds = "playsSounds"
+        static let unlockWithTouchID = "unlockWithTouchID"
     }
 
     /// Allowed values for `autoUnlockSeconds`. A lock always ends on its own, so there is no "off".
@@ -67,6 +68,11 @@ final class AppSettings {
         didSet { defaults.set(unlockWithCommandHold, forKey: Key.unlockWithCommandHold) }
     }
 
+    /// Touch ID also ends a lock early. Off by default.
+    var unlockWithTouchID: Bool {
+        didSet { defaults.set(unlockWithTouchID, forKey: Key.unlockWithTouchID) }
+    }
+
     /// Play a short sound when a lock starts and ends.
     var playsSounds: Bool {
         didSet { defaults.set(playsSounds, forKey: Key.playsSounds) }
@@ -91,5 +97,6 @@ final class AppSettings {
         unlockWithCommandHold = defaults.object(forKey: Key.unlockWithCommandHold) as? Bool ?? true
         hasCompletedSetup = defaults.object(forKey: Key.hasCompletedSetup) as? Bool ?? false
         playsSounds = defaults.object(forKey: Key.playsSounds) as? Bool ?? true
+        unlockWithTouchID = defaults.object(forKey: Key.unlockWithTouchID) as? Bool ?? false
     }
 }

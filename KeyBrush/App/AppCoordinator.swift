@@ -10,6 +10,7 @@ final class AppCoordinator {
     let settings: AppSettings
     let session: LockSession
     let permission: PermissionMonitor
+    let touchID: any BiometricUnlocking
 
     @ObservationIgnored private let overlay: any OverlayPresenting
     @ObservationIgnored private let activation: any ActivationControlling
@@ -23,7 +24,8 @@ final class AppCoordinator {
         permission: PermissionMonitor,
         overlay: any OverlayPresenting,
         activation: any ActivationControlling,
-        sounds: any SoundPlaying
+        sounds: any SoundPlaying,
+        touchID: any BiometricUnlocking
     ) {
         self.appState = appState
         self.settings = settings
@@ -32,6 +34,7 @@ final class AppCoordinator {
         self.overlay = overlay
         self.activation = activation
         self.sounds = sounds
+        self.touchID = touchID
 
         activation.setAppearance(settings.appearance)
 
@@ -64,7 +67,8 @@ final class AppCoordinator {
             permission: PermissionMonitor(checker: AccessibilityPermission()),
             overlay: OverlayController(session: session),
             activation: AppKitActivation(),
-            sounds: SystemSoundPlayer()
+            sounds: SystemSoundPlayer(),
+            touchID: TouchIDUnlock()
         )
         coordinator.appDidLaunch()
         return coordinator
@@ -153,8 +157,14 @@ final class AppCoordinator {
                     allowsCommandHold: settings.unlockWithCommandHold
                 )
             )
-            overlay.show(style: settings.screenStyle, emptyTouchBar: policy.touchBar)
+            let usesTouchID = settings.unlockWithTouchID && touchID.isAvailable
+            overlay.show(style: settings.screenStyle, emptyTouchBar: policy.touchBar, showsTouchID: usesTouchID)
             appState.lockState = .locked
+            if usesTouchID {
+                touchID.begin { [weak self] in
+                    self?.session.stop(.unlockedByUser)
+                }
+            }
             playSound(.lock)
         } catch {
             appState.lockState = .idle
@@ -179,6 +189,7 @@ final class AppCoordinator {
     }
 
     private func lockDidEnd(_ reason: LockEndReason) {
+        touchID.cancel()
         overlay.hide()
         appState.lockState = .idle
         appState.lastEndReason = reason
