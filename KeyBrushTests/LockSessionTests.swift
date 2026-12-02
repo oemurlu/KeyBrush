@@ -128,6 +128,30 @@ struct LockSessionTests {
         #expect(session.remainingFraction() == nil)
     }
 
+    @Test func timedUnlockFillsTheRingThenEnds() throws {
+        try session.start(policy: .full)
+
+        session.startTimedUnlock()
+        clock.time += 1.5
+        session.tick()
+        #expect(session.isActive)
+        #expect(session.unlockProgress == 0.5)
+
+        session.startTimedUnlock() // a second match doesn't restart the fill
+        clock.time += 1.5
+        session.tick()
+        #expect(ends == [.unlockedByUser])
+        expectRestored()
+    }
+
+    @Test func timedUnlockDoesNothingWithoutALock() {
+        session.startTimedUnlock()
+        session.tick()
+
+        #expect(ends.isEmpty)
+        #expect(session.unlockProgress == 0)
+    }
+
     @Test func timeoutIsCappedAtTheMaximumDuration() throws {
         try session.start(policy: .full, autoUnlockAfter: 999, maximumDuration: 100)
 

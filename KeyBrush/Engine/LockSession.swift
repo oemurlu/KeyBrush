@@ -14,6 +14,8 @@ final class LockSession {
     static let maximumDuration: TimeInterval = 10 * 60
     /// The safety limit fires this long after the auto-unlock time, in case the normal path fails.
     static let safetyMargin: TimeInterval = 15
+    /// After Touch ID matches, the ring fills for this long before the lock ends, like the 3 s hold.
+    static let timedUnlockDuration: TimeInterval = 3
 
     private(set) var isActive = false
     /// Progress of the unlock hold, 0…1.
@@ -37,6 +39,8 @@ final class LockSession {
     @ObservationIgnored private var safetyHandle: (any SafetyTimerHandle)?
     @ObservationIgnored private var safetyLimitReached: OSAllocatedUnfairLock<Bool>?
     @ObservationIgnored private var hotKeysAreOff = false
+    /// When a timed unlock (after Touch ID) started, on the session's clock.
+    @ObservationIgnored private var timedUnlockStart: TimeInterval?
 
     init(
         inputBlocker: any InputBlocking,
@@ -88,6 +92,7 @@ final class LockSession {
 
         isActive = true
         unlockProgress = 0
+        timedUnlockStart = nil
         autoUnlockDuration = timeout.map { min($0, maximumDuration) }
         autoUnlockDeadline = autoUnlockDuration.map { now() + $0 }
         startSafetyTimer(after: maximumDuration)
@@ -113,18 +118,27 @@ final class LockSession {
 
         isActive = false
         unlockProgress = 0
+        timedUnlockStart = nil
         autoUnlockDeadline = nil
         autoUnlockDuration = nil
         onEnd?(reason)
+    }
+
+    /// Fills the unlock ring over `timedUnlockDuration`, then ends the lock as unlocked by the user.
+    /// Used after Touch ID matches. Calling it again while it runs changes nothing.
+    func startTimedUnlock() {
+        guard isActive, timedUnlockStart == nil else { return }
+        timedUnlockStart = now()
     }
 
     /// Reads the blocker's status and ends the lock when needed. Called by the poll loop; public for tests.
     func tick() {
         guard isActive else { return }
         let status = inputBlocker.status()
-        unlockProgress = status.unlockProgress
+        let timedProgress = timedUnlockStart.map { min(1, (now() - $0) / Self.timedUnlockDuration) } ?? 0
+        unlockProgress = max(status.unlockProgress, timedProgress)
 
-        if status.isUnlockRequested {
+        if status.isUnlockRequested || timedProgress >= 1 {
             stop(.unlockedByUser)
         } else if !status.isRunning {
             stop(safetyLimitReached?.withLock({ $0 }) == true ? .safetyLimit : .failed)
