@@ -17,5 +17,8 @@ struct LanguagePicker: View {
                     .tag(language)
             }
         }
+        // A new control for each choice: on macOS 26 the pop-up button otherwise keeps
+        // the width of the previous title (the label and title change language too).
+        .id(settings.language)
     }
 }
