@@ -11,8 +11,14 @@ struct MenuBarMenu: View {
         if coordinator.appState.isLocked {
             Button("Stop Cleaning", action: coordinator.stopCleaning)
         } else {
-            Button("Start Cleaning (\(AutoUnlockText.duration(seconds: settings.autoUnlockSeconds)))",
-                   action: coordinator.startCleaning)
+            Button("Start Cleaning (\(AutoUnlockText.duration(seconds: settings.autoUnlockSeconds)))") {
+                coordinator.startCleaning()
+                if coordinator.showsSetup {
+                    // No permission yet: the main window shows the setup flow.
+                    openWindow(id: MainWindow.id)
+                    coordinator.mainWindowDidOpen()
+                }
+            }
         }
 
         Text("Unlock early: hold the mouse button or Left ⌘ + Right ⌘ for 3 s")

@@ -16,6 +16,7 @@ final class AppSettings {
         static let appearance = "appearance"
         static let unlockWithPointerHold = "unlockWithPointerHold"
         static let unlockWithCommandHold = "unlockWithCommandHold"
+        static let hasCompletedSetup = "hasCompletedSetup"
     }
 
     /// Allowed values for `autoUnlockSeconds`. A lock always ends on its own, so there is no "off".
@@ -65,6 +66,11 @@ final class AppSettings {
         didSet { defaults.set(unlockWithCommandHold, forKey: Key.unlockWithCommandHold) }
     }
 
+    /// The first-launch setup flow was finished once.
+    var hasCompletedSetup: Bool {
+        didSet { defaults.set(hasCompletedSetup, forKey: Key.hasCompletedSetup) }
+    }
+
     init(defaults: UserDefaults = .standard) {
         self.defaults = defaults
         lockKeyboard = defaults.object(forKey: Key.lockKeyboard) as? Bool ?? true
@@ -77,5 +83,6 @@ final class AppSettings {
         appearance = defaults.string(forKey: Key.appearance).flatMap(AppearanceMode.init) ?? .system
         unlockWithPointerHold = defaults.object(forKey: Key.unlockWithPointerHold) as? Bool ?? true
         unlockWithCommandHold = defaults.object(forKey: Key.unlockWithCommandHold) as? Bool ?? true
+        hasCompletedSetup = defaults.object(forKey: Key.hasCompletedSetup) as? Bool ?? false
     }
 }

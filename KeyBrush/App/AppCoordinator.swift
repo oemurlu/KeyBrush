@@ -84,6 +84,23 @@ final class AppCoordinator {
         activation.activate()
     }
 
+    // MARK: Setup
+
+    /// The main window shows the setup flow instead of its normal content.
+    var showsSetup: Bool {
+        !settings.hasCompletedSetup || appState.needsPermission
+    }
+
+    /// The setup flow only needs the permission step (setup was done before, permission is gone).
+    var setupNeedsOnlyPermission: Bool {
+        settings.hasCompletedSetup && appState.needsPermission
+    }
+
+    func finishSetup() {
+        settings.hasCompletedSetup = true
+        appState.needsPermission = false
+    }
+
     // MARK: Permission
 
     /// Sends the user to System Settings and watches for the switch to flip.

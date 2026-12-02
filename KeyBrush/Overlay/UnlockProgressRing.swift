@@ -4,21 +4,23 @@ import SwiftUI
 struct UnlockProgressRing: View {
     /// 0…1
     let progress: Double
+    /// White on the lock screen; the accent color in normal windows.
+    var color: Color = .white
 
     var body: some View {
         ZStack {
             Circle()
-                .stroke(.white.opacity(0.15), lineWidth: 8)
+                .stroke(color.opacity(0.15), lineWidth: 8)
 
             Circle()
                 .trim(from: 0, to: progress)
-                .stroke(.white, style: StrokeStyle(lineWidth: 8, lineCap: .round))
+                .stroke(color, style: StrokeStyle(lineWidth: 8, lineCap: .round))
                 .rotationEffect(.degrees(-90))
                 .animation(.linear(duration: 0.05), value: progress)
 
             Image(systemName: progress >= 1 ? "lock.open.fill" : "lock.fill")
                 .font(.system(size: 36, weight: .semibold))
-                .foregroundStyle(.white)
+                .foregroundStyle(color)
                 .contentTransition(.symbolEffect(.replace))
         }
         .frame(width: 120, height: 120)
