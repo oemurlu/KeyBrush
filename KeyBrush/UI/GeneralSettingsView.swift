@@ -19,6 +19,8 @@ struct GeneralSettingsView: View {
 
             Toggle("Start cleaning when KeyBrush opens", isOn: $settings.launchToClean)
 
+            Toggle("Sounds on lock and unlock", isOn: $settings.playsSounds)
+
             Toggle(isOn: $loginItem.isEnabled) {
                 Text("Open at login")
                 if loginItem.needsApproval {

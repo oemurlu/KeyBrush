@@ -130,7 +130,8 @@ struct MainView: View {
                 ),
                 permission: PermissionMonitor(checker: AccessibilityPermission()),
                 overlay: PreviewOverlay(),
-                activation: PreviewActivation()
+                activation: PreviewActivation(),
+                sounds: SilentSounds()
             )
         )
 }
