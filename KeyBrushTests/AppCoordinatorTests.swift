@@ -177,6 +177,7 @@ struct AppCoordinatorTests {
 
         coordinator.startCleaning()
         #expect(overlay.unlockMethodValues.map(\.touchID) == [true])
+        #expect(overlay.touchIDPrompts.first.flatMap { $0 } === touchID.promptView)
         touchID.succeed()
 
         #expect(coordinator.appState.lockState == .idle)

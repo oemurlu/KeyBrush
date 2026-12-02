@@ -9,6 +9,7 @@ final class OverlayController: OverlayPresenting {
     private var style: ScreenStyle = .dimmed
     private var emptyTouchBar = true
     private var unlockMethods = UnlockMethods.holdMethods
+    private var touchIDPrompt: NSView?
     private var screenObserver: (any NSObjectProtocol)?
 
     init(session: LockSession) {
@@ -24,10 +25,11 @@ final class OverlayController: OverlayPresenting {
         !windows.isEmpty
     }
 
-    func show(style: ScreenStyle, emptyTouchBar: Bool, unlockMethods: UnlockMethods) {
+    func show(style: ScreenStyle, emptyTouchBar: Bool, unlockMethods: UnlockMethods, touchIDPrompt: NSView?) {
         self.style = style
         self.emptyTouchBar = emptyTouchBar
         self.unlockMethods = unlockMethods
+        self.touchIDPrompt = touchIDPrompt
         buildWindows()
         cursor.hide()
 
@@ -51,15 +53,23 @@ final class OverlayController: OverlayPresenting {
             self.screenObserver = nil
         }
         removeWindows()
+        touchIDPrompt = nil
         cursor.show()
     }
 
     private func buildWindows() {
         removeWindows()
+        // The inline Touch ID prompt is one view, so only the main display's lock screen gets it.
+        let promptScreen = NSScreen.main ?? NSScreen.screens.first
         windows = NSScreen.screens.map { screen in
             OverlayWindow(
                 screen: screen,
-                rootView: LockScreenView(session: session, style: style, unlockMethods: unlockMethods),
+                rootView: LockScreenView(
+                    session: session,
+                    style: style,
+                    unlockMethods: unlockMethods,
+                    touchIDPrompt: screen == promptScreen ? touchIDPrompt : nil
+                ),
                 showsEmptyTouchBar: emptyTouchBar
             )
         }
