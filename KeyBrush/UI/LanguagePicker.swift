@@ -1,7 +1,7 @@
 import SwiftUI
 
 /// Picks the app language: "Match the Mac (…)" first, then every language by its own name.
-/// The app's windows switch at once; `AppCoordinator.needsRestartForLanguage` says when menus lag behind.
+/// The app's windows switch at once; the app menu follows on the next launch.
 struct LanguagePicker: View {
     @Environment(AppCoordinator.self) private var coordinator
 
