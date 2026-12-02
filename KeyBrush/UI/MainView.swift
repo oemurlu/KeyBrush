@@ -57,6 +57,13 @@ struct MainView: View {
                     .font(.footnote)
                     .foregroundStyle(.secondary)
                     .multilineTextAlignment(.center)
+
+                if let error = coordinator.appState.lastLockError {
+                    Label(LockErrorText.message(for: error), systemImage: "exclamationmark.triangle")
+                        .font(.footnote)
+                        .foregroundStyle(.orange)
+                        .multilineTextAlignment(.center)
+                }
             }
             .padding(.horizontal, 48)
             .frame(maxHeight: .infinity)

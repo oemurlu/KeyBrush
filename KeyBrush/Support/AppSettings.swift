@@ -14,6 +14,8 @@ final class AppSettings {
         static let autoUnlockSeconds = "autoUnlockSeconds"
         static let launchToClean = "launchToClean"
         static let appearance = "appearance"
+        static let unlockWithPointerHold = "unlockWithPointerHold"
+        static let unlockWithCommandHold = "unlockWithCommandHold"
     }
 
     /// Allowed values for `autoUnlockSeconds`. A lock always ends on its own, so there is no "off".
@@ -53,6 +55,16 @@ final class AppSettings {
         didSet { defaults.set(appearance.rawValue, forKey: Key.appearance) }
     }
 
+    /// Holding a mouse/trackpad button for 3 s unlocks.
+    var unlockWithPointerHold: Bool {
+        didSet { defaults.set(unlockWithPointerHold, forKey: Key.unlockWithPointerHold) }
+    }
+
+    /// Holding Left ⌘ + Right ⌘ for 3 s unlocks.
+    var unlockWithCommandHold: Bool {
+        didSet { defaults.set(unlockWithCommandHold, forKey: Key.unlockWithCommandHold) }
+    }
+
     init(defaults: UserDefaults = .standard) {
         self.defaults = defaults
         lockKeyboard = defaults.object(forKey: Key.lockKeyboard) as? Bool ?? true
@@ -63,5 +75,7 @@ final class AppSettings {
         autoUnlockSeconds = Self.autoUnlockChoices.contains(seconds) ? seconds : Self.defaultAutoUnlockSeconds
         launchToClean = defaults.object(forKey: Key.launchToClean) as? Bool ?? false
         appearance = defaults.string(forKey: Key.appearance).flatMap(AppearanceMode.init) ?? .system
+        unlockWithPointerHold = defaults.object(forKey: Key.unlockWithPointerHold) as? Bool ?? true
+        unlockWithCommandHold = defaults.object(forKey: Key.unlockWithCommandHold) as? Bool ?? true
     }
 }

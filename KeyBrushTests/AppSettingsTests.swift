@@ -22,6 +22,8 @@ struct AppSettingsTests {
         #expect(settings.autoUnlockSeconds == 30)
         #expect(!settings.launchToClean)
         #expect(settings.appearance == .system)
+        #expect(settings.unlockWithPointerHold)
+        #expect(settings.unlockWithCommandHold)
     }
 
     @Test func changesAreStoredAndReloaded() {
@@ -35,6 +37,8 @@ struct AppSettingsTests {
         settings.autoUnlockSeconds = 60
         settings.launchToClean = true
         settings.appearance = .dark
+        settings.unlockWithPointerHold = false
+        settings.unlockWithCommandHold = false
 
         let reloaded = AppSettings(defaults: defaults)
         #expect(!reloaded.lockKeyboard)
@@ -44,6 +48,8 @@ struct AppSettingsTests {
         #expect(reloaded.autoUnlockSeconds == 60)
         #expect(reloaded.launchToClean)
         #expect(reloaded.appearance == .dark)
+        #expect(!reloaded.unlockWithPointerHold)
+        #expect(!reloaded.unlockWithCommandHold)
     }
 
     @Test func invalidStoredValuesFallBackToDefaults() {

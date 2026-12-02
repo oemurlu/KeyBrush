@@ -11,6 +11,7 @@ nonisolated final class FakeInputBlocker: InputBlocking, @unchecked Sendable {
     private var _startCount = 0
     private var _stopCount = 0
     private var _lastPolicy: LockPolicy?
+    private var _lastDetector: UnlockDetector?
 
     var startError: InputBlockingError? {
         get { lock.withLock { _startError } }
@@ -19,6 +20,7 @@ nonisolated final class FakeInputBlocker: InputBlocking, @unchecked Sendable {
     var startCount: Int { lock.withLock { _startCount } }
     var stopCount: Int { lock.withLock { _stopCount } }
     var lastPolicy: LockPolicy? { lock.withLock { _lastPolicy } }
+    var lastDetector: UnlockDetector? { lock.withLock { _lastDetector } }
 
     func setStatus(_ update: (inout InputBlockingStatus) -> Void) {
         lock.withLockUnchecked { update(&_status) }
@@ -29,6 +31,7 @@ nonisolated final class FakeInputBlocker: InputBlocking, @unchecked Sendable {
             if let error = _startError { return error }
             _startCount += 1
             _lastPolicy = policy
+            _lastDetector = detector
             _status = InputBlockingStatus(isRunning: true)
             return nil
         }

@@ -51,13 +51,15 @@ final class AppCoordinator {
             hotKeys: CGSSystemHotKeys(),
             presentation: KioskPresentation()
         )
-        return AppCoordinator(
+        let coordinator = AppCoordinator(
             appState: AppState(),
             settings: AppSettings(),
             session: session,
             overlay: OverlayController(session: session),
             activation: AppKitActivation()
         )
+        coordinator.appDidLaunch()
+        return coordinator
     }
 
     // MARK: Main window
@@ -104,13 +106,29 @@ final class AppCoordinator {
             try session.start(
                 policy: policy,
                 autoUnlockAfter: timeout,
-                maximumDuration: min(timeout + LockSession.safetyMargin, LockSession.maximumDuration)
+                maximumDuration: min(timeout + LockSession.safetyMargin, LockSession.maximumDuration),
+                detector: UnlockDetector(
+                    allowsPointerHold: settings.unlockWithPointerHold,
+                    allowsCommandHold: settings.unlockWithCommandHold
+                )
             )
             overlay.show(style: settings.screenStyle, emptyTouchBar: policy.touchBar)
             appState.lockState = .locked
         } catch {
             appState.lockState = .idle
             appState.lastLockError = error
+        }
+    }
+
+    /// Delay before "Start cleaning when KeyBrush opens" kicks in, so the user sees what is happening.
+    static let launchToCleanDelay: Duration = .seconds(2)
+
+    /// Call once after launch. Starts a lock when the user turned on "Start cleaning when KeyBrush opens".
+    func appDidLaunch(delay: Duration = AppCoordinator.launchToCleanDelay) {
+        guard settings.launchToClean else { return }
+        Task { [weak self] in
+            try? await Task.sleep(for: delay)
+            self?.startCleaning()
         }
     }
 

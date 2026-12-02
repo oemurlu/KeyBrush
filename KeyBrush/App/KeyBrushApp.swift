@@ -2,6 +2,7 @@ import SwiftUI
 
 @main
 struct KeyBrushApp: App {
+    // Created lazily by SwiftUI, after NSApplication exists.
     @State private var coordinator = AppCoordinator.live()
 
     var body: some Scene {
