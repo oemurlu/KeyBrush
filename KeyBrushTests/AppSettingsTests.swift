@@ -24,6 +24,7 @@ struct AppSettingsTests {
         #expect(settings.appearance == .system)
         #expect(settings.unlockWithPointerHold)
         #expect(settings.unlockWithCommandHold)
+        #expect(!settings.hasCompletedSetup)
     }
 
     @Test func changesAreStoredAndReloaded() {

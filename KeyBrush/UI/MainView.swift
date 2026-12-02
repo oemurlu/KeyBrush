@@ -8,9 +8,30 @@ struct MainView: View {
     @Environment(\.openSettings) private var openSettings
 
     var body: some View {
+        Group {
+            if coordinator.showsSetup {
+                SetupView(
+                    model: SetupViewModel(
+                        permission: coordinator.permission,
+                        onlyPermission: coordinator.setupNeedsOnlyPermission,
+                        onFinish: coordinator.finishSetup
+                    )
+                )
+                .id(coordinator.setupNeedsOnlyPermission)
+            } else {
+                readyView
+            }
+        }
+        .frame(width: 640, height: 440)
+        .onAppear(perform: coordinator.mainWindowDidOpen)
+        .onDisappear(perform: coordinator.mainWindowDidClose)
+    }
+
+    /// The normal "Ready to clean" content.
+    private var readyView: some View {
         @Bindable var settings = coordinator.settings
 
-        VStack(spacing: 0) {
+        return VStack(spacing: 0) {
             VStack(spacing: 18) {
                 MascotPlaceholder()
                     .frame(width: 64, height: 64)
@@ -58,15 +79,7 @@ struct MainView: View {
                     .foregroundStyle(.secondary)
                     .multilineTextAlignment(.center)
 
-                if coordinator.appState.needsPermission && !coordinator.permission.isGranted {
-                    // Temporary until the setup flow (#18) exists.
-                    VStack(spacing: 6) {
-                        Label("KeyBrush needs permission to lock the keyboard and mouse.", systemImage: "lock.shield")
-                            .foregroundStyle(.orange)
-                        Button("Open System Settings", action: coordinator.openPermissionSettings)
-                    }
-                    .font(.footnote)
-                } else if let error = coordinator.appState.lastLockError {
+                if let error = coordinator.appState.lastLockError {
                     Label(LockErrorText.message(for: error), systemImage: "exclamationmark.triangle")
                         .font(.footnote)
                         .foregroundStyle(.orange)
@@ -94,9 +107,6 @@ struct MainView: View {
             .padding(.horizontal, 18)
             .frame(height: 38)
         }
-        .frame(width: 640, height: 440)
-        .onAppear(perform: coordinator.mainWindowDidOpen)
-        .onDisappear(perform: coordinator.mainWindowDidClose)
     }
 }
 

@@ -227,6 +227,31 @@ struct AppCoordinatorTests {
         #expect(permission.openCount == 1)
     }
 
+    // MARK: Setup
+
+    @Test func firstLaunchShowsTheFullSetup() {
+        let coordinator = makeCoordinator()
+
+        #expect(coordinator.showsSetup)
+        #expect(!coordinator.setupNeedsOnlyPermission)
+
+        coordinator.finishSetup()
+        #expect(!coordinator.showsSetup)
+        #expect(settings.hasCompletedSetup)
+    }
+
+    @Test func revokedPermissionAfterSetupShowsOnlyThePermissionStep() {
+        settings.hasCompletedSetup = true
+        permission.isGranted = false
+        let coordinator = makeCoordinator()
+        #expect(!coordinator.showsSetup)
+
+        coordinator.startCleaning()
+
+        #expect(coordinator.showsSetup)
+        #expect(coordinator.setupNeedsOnlyPermission)
+    }
+
     @Test func appliesTheSavedAppearanceAtLaunch() {
         settings.appearance = .dark
 
