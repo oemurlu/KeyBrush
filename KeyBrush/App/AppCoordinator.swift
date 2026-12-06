@@ -12,6 +12,7 @@ final class AppCoordinator {
     let permission: PermissionMonitor
     let touchID: any BiometricUnlocking
     let stats: CleanStats
+    let updates: UpdateModel
     /// The language this run started in. The app menu (built by macOS at launch) stays in it until the next launch.
     let launchLanguage: AppLanguage
 
@@ -31,6 +32,7 @@ final class AppCoordinator {
         sounds: any SoundPlaying,
         touchID: any BiometricUnlocking,
         stats: CleanStats,
+        updates: UpdateModel = UpdateModel(updater: NoUpdates()),
         systemLanguages: @escaping () -> [String] = SystemLanguages.preferred,
         launchLanguages: [String] = Bundle.main.preferredLocalizations
     ) {
@@ -43,6 +45,7 @@ final class AppCoordinator {
         self.sounds = sounds
         self.touchID = touchID
         self.stats = stats
+        self.updates = updates
         self.systemLanguages = systemLanguages
         launchLanguage = AppLanguage.bestMatch(for: launchLanguages)
 
@@ -70,8 +73,13 @@ final class AppCoordinator {
             hotKeys: CGSSystemHotKeys(),
             presentation: KioskPresentation()
         )
+        let appState = AppState()
+        // Unit tests run inside the app: keep Sparkle (and its network checks) out of them.
+        let updater: any UpdateChecking = ProcessInfo.processInfo.environment["XCTestConfigurationFilePath"] == nil
+            ? SparkleUpdater(mayCheck: { appState.lockState.allowsUpdateChecks })
+            : NoUpdates()
         let coordinator = AppCoordinator(
-            appState: AppState(),
+            appState: appState,
             settings: AppSettings(),
             session: session,
             permission: PermissionMonitor(checker: AccessibilityPermission()),
@@ -79,7 +87,8 @@ final class AppCoordinator {
             activation: AppKitActivation(),
             sounds: SystemSoundPlayer(),
             touchID: TouchIDUnlock(),
-            stats: CleanStats()
+            stats: CleanStats(),
+            updates: UpdateModel(updater: updater)
         )
         coordinator.appDidLaunch()
         return coordinator
@@ -245,6 +254,18 @@ final class AppCoordinator {
     private func playSound(_ cue: SoundCue) {
         guard settings.playsSounds else { return }
         sounds.play(cue)
+    }
+
+    // MARK: Updates
+
+    /// No update window may open over the lock screen.
+    var canCheckForUpdates: Bool {
+        updates.canCheckForUpdates && appState.lockState.allowsUpdateChecks
+    }
+
+    func checkForUpdates() {
+        guard canCheckForUpdates else { return }
+        updates.checkForUpdates()
     }
 
     // MARK: App
