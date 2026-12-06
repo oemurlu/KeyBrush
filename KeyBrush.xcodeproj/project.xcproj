@@ -29,12 +29,22 @@
       ],
     },
   ],
+  "packages": [
+    {
+      "kind": "remote",
+      "repository": "https://github.com/sparkle-project/Sparkle",
+      "version": { "up-to-next-major-version": "2.10.1" },
+    },
+  ],
   "targets": [
     {
       "name": "KeyBrush",
       "id": "B1EEFE1A30BF566F00C1A0A1",
       "product": "Products/KeyBrush.app",
       "product-type": "application",
+      "package-product-members": [
+        { "product-name": "Sparkle", "build-phase": { "build-phase": "frameworks" } },
+      ],
       "build-phases": [
         "compile-sources",
         "frameworks",
@@ -51,6 +61,7 @@
         "ENABLE_HARDENED_RUNTIME": "YES",
         "ENABLE_PREVIEWS": "YES",
         "GENERATE_INFOPLIST_FILE": "YES",
+        "INFOPLIST_FILE": "Config/Info.plist",
         "INFOPLIST_KEY_CFBundleDisplayName": "KeyBrush",
         "INFOPLIST_KEY_LSApplicationCategoryType": "public.app-category.utilities",
         "INFOPLIST_KEY_NSHumanReadableCopyright": "",
@@ -63,6 +74,7 @@
         "PRODUCT_BUNDLE_IDENTIFIER": "com.oemurlu.KeyBrush",
         "PRODUCT_NAME": "$(TARGET_NAME)",
         "REGISTER_APP_GROUPS": "YES",
+        "SPARKLE_PUBLIC_ED_KEY": "6dVKAjSmWmMOUdcYUZAmsNhegZ1EEpktqM+Du1Khg3U=",
         "STRING_CATALOG_GENERATE_SYMBOLS": "YES",
         "SWIFT_APPROACHABLE_CONCURRENCY": "YES",
         "SWIFT_DEFAULT_ACTOR_ISOLATION": "MainActor",
