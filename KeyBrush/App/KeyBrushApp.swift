@@ -13,6 +13,11 @@ struct KeyBrushApp: App {
                 .environment(\.locale, coordinator.locale)
         }
         .windowResizability(.contentSize)
+        .commands {
+            CommandGroup(after: .appInfo) {
+                CheckForUpdatesButton(coordinator: coordinator)
+            }
+        }
 
         Settings {
             SettingsView()

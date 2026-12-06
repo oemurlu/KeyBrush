@@ -37,6 +37,8 @@ struct MenuBarMenu: View {
             coordinator.mainWindowDidOpen()
         }
 
+        CheckForUpdatesButton(coordinator: coordinator)
+
         SettingsLink {
             Text("Options…")
         }

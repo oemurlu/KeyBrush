@@ -8,6 +8,7 @@ struct GeneralSettingsView: View {
     var body: some View {
         @Bindable var settings = coordinator.settings
         @Bindable var loginItem = self.loginItem
+        @Bindable var updates = coordinator.updates
 
         Form {
             LanguagePicker()
@@ -36,6 +37,8 @@ struct GeneralSettingsView: View {
                 Button("Open Login Items Settings", action: loginItem.openSystemSettings)
                     .buttonStyle(.link)
             }
+
+            Toggle("Automatically check for updates", isOn: $updates.automaticallyChecks)
         }
         .formStyle(.grouped)
         .fixedSize(horizontal: false, vertical: true)
