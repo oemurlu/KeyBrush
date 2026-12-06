@@ -24,6 +24,7 @@ struct AppCoordinatorTests {
     private let permission = FakePermission()
     private let sounds = FakeSounds()
     private let touchID = FakeTouchID()
+    private let updater = FakeUpdater()
     private let stats = CleanStats(defaults: UserDefaults(suiteName: "CleanStats-\(UUID().uuidString)")!)
     private let settings = AppSettings(defaults: UserDefaults(suiteName: "AppCoordinatorTests-\(UUID().uuidString)")!)
 
@@ -48,6 +49,7 @@ struct AppCoordinatorTests {
             sounds: sounds,
             touchID: touchID,
             stats: stats,
+            updates: UpdateModel(updater: updater),
             systemLanguages: { [macLanguages] in macLanguages },
             launchLanguages: ["tr"]
         )
@@ -104,6 +106,22 @@ struct AppCoordinatorTests {
         #expect(overlay.shownStyles == [.black])
         #expect(overlay.emptyTouchBarValues == [true])
         #expect(blocker.lastPolicy == LockPolicy(lockKeyboard: true, lockPointer: false, lockTouchBar: true))
+    }
+
+    @Test func noUpdateCheckDuringALock() {
+        let coordinator = makeCoordinator()
+        #expect(coordinator.canCheckForUpdates)
+
+        coordinator.startCleaning()
+        coordinator.checkForUpdates()
+
+        #expect(!coordinator.canCheckForUpdates)
+        #expect(updater.checkCount == 0)
+
+        coordinator.stopCleaning()
+        coordinator.checkForUpdates()
+
+        #expect(updater.checkCount == 1)
     }
 
     @Test func touchBarSettingReachesTheOverlay() {
