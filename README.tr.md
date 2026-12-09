@@ -8,7 +8,7 @@
 
 <p align="center"><a href="README.md">English</a> · <b>Türkçe</b> · <a href="README.de.md">Deutsch</a> · <a href="README.es.md">Español</a> · <a href="README.fr.md">Français</a> · <a href="README.pt-BR.md">Português (Brasil)</a></p>
 
-<p align="center"><img src=".github/assets/lock-screen.jpg" width="720" alt="MacBook'ta KeyBrush kilit ekranı"></p>
+<p align="center"><img src=".github/assets/demo.gif" width="720" alt="MacBook'ta KeyBrush kilit ekranı"></p>
 
 ## Ne yapar
 

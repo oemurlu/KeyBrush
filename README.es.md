@@ -8,7 +8,7 @@
 
 <p align="center"><a href="README.md">English</a> · <a href="README.tr.md">Türkçe</a> · <a href="README.de.md">Deutsch</a> · <b>Español</b> · <a href="README.fr.md">Français</a> · <a href="README.pt-BR.md">Português (Brasil)</a></p>
 
-<p align="center"><img src=".github/assets/lock-screen.jpg" width="720" alt="Pantalla de bloqueo de KeyBrush en un MacBook"></p>
+<p align="center"><img src=".github/assets/demo.gif" width="720" alt="Pantalla de bloqueo de KeyBrush en un MacBook"></p>
 
 ## Qué hace
 
