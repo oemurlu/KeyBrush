@@ -8,6 +8,8 @@
 
 <p align="center"><a href="README.md">English</a> · <b>Türkçe</b> · <a href="README.de.md">Deutsch</a> · <a href="README.es.md">Español</a> · <a href="README.fr.md">Français</a> · <a href="README.pt-BR.md">Português (Brasil)</a></p>
 
+<p align="center"><img src=".github/assets/lock-screen.jpg" width="720" alt="MacBook'ta KeyBrush kilit ekranı"></p>
+
 ## Ne yapar
 
 - Klavyeyi (kısayollar, medya ve F tuşları dahil), fareyi ve trackpad'i, varsa Touch Bar'ı kilitler.
@@ -24,11 +26,13 @@
 
 ## Kurulum
 
-İmzalı indirme yakında geliyor. O zamana kadar kendiniz derleyebilirsiniz: `KeyBrush.xcodeproj` dosyasını Xcode'da açın ve **KeyBrush** şemasını çalıştırın.
+Son sürümü **[oemurlu.dev/keybrush](https://oemurlu.dev/keybrush/)** adresinden indirin, DMG'yi açın ve KeyBrush'ı Uygulamalar klasörüne sürükleyin. Uygulama Apple tarafından imzalanmış ve onaylanmıştır (notarized). Yeni sürümler uygulamanın içinden gelir.
+
+Kendiniz derlemek için `KeyBrush.xcodeproj` dosyasını Xcode'da açın ve **KeyBrush** şemasını çalıştırın.
 
 ## Gizlilik
 
-KeyBrush iznini yalnızca temizlik sırasında tuşları ve tıklamaları durdurmak için kullanır. Yazdıklarınızı okumaz, veri toplamaz ve internete bağlanmaz.
+KeyBrush iznini yalnızca temizlik sırasında tuşları ve tıklamaları durdurmak için kullanır. Yazdıklarınızı okumaz ve veri toplamaz. Tek ağ isteği, günde bir kez yapılan güncelleme kontrolüdür. Kilit sırasında asla çalışmaz, Mac'iniz hakkında bilgi göndermez ve Ayarlar'dan kapatılabilir.
 
 ## Lisans
 

@@ -8,6 +8,8 @@
 
 <p align="center"><a href="README.md">English</a> · <a href="README.tr.md">Türkçe</a> · <b>Deutsch</b> · <a href="README.es.md">Español</a> · <a href="README.fr.md">Français</a> · <a href="README.pt-BR.md">Português (Brasil)</a></p>
 
+<p align="center"><img src=".github/assets/lock-screen.jpg" width="720" alt="KeyBrush-Sperrbildschirm auf einem MacBook"></p>
+
 ## Was es macht
 
 - Sperrt die Tastatur (inklusive Kurzbefehle, Medien- und F-Tasten), Maus und Trackpad sowie die Touch Bar auf Macs, die eine haben.
@@ -24,11 +26,13 @@
 
 ## Installation
 
-Ein signierter Download folgt bald. Bis dahin kannst du es selbst bauen: Öffne `KeyBrush.xcodeproj` in Xcode und starte das Schema **KeyBrush**.
+Lade die neueste Version von **[oemurlu.dev/keybrush](https://oemurlu.dev/keybrush/)** herunter, öffne das DMG und ziehe KeyBrush in den Ordner „Programme“. Die App ist von Apple signiert und notarisiert. Neue Versionen kommen direkt über die App.
+
+Zum Selbstbauen öffne `KeyBrush.xcodeproj` in Xcode und starte das Schema **KeyBrush**.
 
 ## Datenschutz
 
-KeyBrush nutzt seine Berechtigung nur, um während einer Reinigung Tasten und Klicks zu stoppen. Es liest nicht mit, was du tippst, sammelt keine Daten und verbindet sich nicht mit dem Internet.
+KeyBrush nutzt seine Berechtigung nur, um während der Reinigung Tasten und Klicks zu stoppen. Es liest nicht, was du tippst, und sammelt keine Daten. Die einzige Netzwerkanfrage ist eine Update-Prüfung, einmal am Tag. Sie läuft nie während einer Sperre, sendet keine Informationen über deinen Mac und lässt sich in den Einstellungen ausschalten.
 
 ## Lizenz
 

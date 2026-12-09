@@ -8,6 +8,8 @@
 
 <p align="center"><a href="README.md">English</a> · <a href="README.tr.md">Türkçe</a> · <a href="README.de.md">Deutsch</a> · <a href="README.es.md">Español</a> · <a href="README.fr.md">Français</a> · <b>Português (Brasil)</b></p>
 
+<p align="center"><img src=".github/assets/lock-screen.jpg" width="720" alt="Tela de bloqueio do KeyBrush em um MacBook"></p>
+
 ## O que ele faz
 
 - Bloqueia o teclado (incluindo atalhos, teclas de mídia e teclas F), o mouse e o trackpad, e a Touch Bar nos Macs que têm uma.
@@ -24,11 +26,13 @@
 
 ## Instalação
 
-Um download assinado chega em breve. Até lá, compile você mesmo: abra `KeyBrush.xcodeproj` no Xcode e execute o esquema **KeyBrush**.
+Baixe a versão mais recente em **[oemurlu.dev/keybrush](https://oemurlu.dev/keybrush/)**, abra o DMG e arraste o KeyBrush para Aplicativos. Ele é assinado e notarizado pela Apple. Novas versões chegam pelo próprio app.
+
+Para compilar você mesmo, abra `KeyBrush.xcodeproj` no Xcode e execute o esquema **KeyBrush**.
 
 ## Privacidade
 
-O KeyBrush só usa a permissão para parar teclas e cliques durante uma limpeza. Ele não lê o que você digita, não coleta dados e não se conecta à internet.
+O KeyBrush usa sua permissão apenas para bloquear teclas e cliques durante a limpeza. Ele não lê o que você digita nem coleta dados. Sua única solicitação de rede é uma verificação de atualizações, uma vez por dia. Ela nunca acontece durante um bloqueio, não envia informações sobre o seu Mac e pode ser desativada nos Ajustes.
 
 ## Licença
 

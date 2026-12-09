@@ -8,6 +8,8 @@
 
 <p align="center"><b>English</b> · <a href="README.tr.md">Türkçe</a> · <a href="README.de.md">Deutsch</a> · <a href="README.es.md">Español</a> · <a href="README.fr.md">Français</a> · <a href="README.pt-BR.md">Português (Brasil)</a></p>
 
+<p align="center"><img src=".github/assets/lock-screen.jpg" width="720" alt="KeyBrush lock screen on a MacBook"></p>
+
 ## What it does
 
 - Locks the keyboard (including shortcuts, media and F-keys), the mouse and trackpad, and the Touch Bar on Macs that have one.
@@ -24,11 +26,13 @@
 
 ## Install
 
-A signed download is coming soon. Until then, build it yourself: open `KeyBrush.xcodeproj` in Xcode and run the **KeyBrush** scheme.
+Download the latest version from **[oemurlu.dev/keybrush](https://oemurlu.dev/keybrush/)**, open the DMG and drag KeyBrush to Applications. It is signed and notarized by Apple. New versions arrive through the app.
+
+To build it yourself, open `KeyBrush.xcodeproj` in Xcode and run the **KeyBrush** scheme.
 
 ## Privacy
 
-KeyBrush only uses its permission to stop keys and clicks during a clean. It does not read what you type, collect data or connect to the internet.
+KeyBrush only uses its permission to stop keys and clicks during a clean. It does not read what you type or collect data. Its only network request is an update check, once a day. It never runs during a lock, sends no information about your Mac, and you can turn it off in Settings.
 
 ## License
 
