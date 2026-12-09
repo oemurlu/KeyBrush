@@ -8,6 +8,8 @@
 
 <p align="center"><a href="README.md">English</a> · <a href="README.tr.md">Türkçe</a> · <a href="README.de.md">Deutsch</a> · <a href="README.es.md">Español</a> · <b>Français</b> · <a href="README.pt-BR.md">Português (Brasil)</a></p>
 
+<p align="center"><img src=".github/assets/lock-screen.jpg" width="720" alt="Écran de verrouillage de KeyBrush sur un MacBook"></p>
+
 ## Ce que fait l’app
 
 - Verrouille le clavier (raccourcis, touches multimédia et F compris), la souris et le trackpad, ainsi que la Touch Bar sur les Mac qui en ont une.
@@ -24,11 +26,13 @@
 
 ## Installation
 
-Un téléchargement signé arrive bientôt. En attendant, compilez-le vous-même : ouvrez `KeyBrush.xcodeproj` dans Xcode et lancez le schéma **KeyBrush**.
+Téléchargez la dernière version sur **[oemurlu.dev/keybrush](https://oemurlu.dev/keybrush/)**, ouvrez le DMG et faites glisser KeyBrush dans Applications. L’app est signée et notarisée par Apple. Les nouvelles versions arrivent directement dans l’app.
+
+Pour la compiler vous-même, ouvrez `KeyBrush.xcodeproj` dans Xcode et lancez le schéma **KeyBrush**.
 
 ## Confidentialité
 
-KeyBrush utilise son autorisation uniquement pour bloquer les touches et les clics pendant un nettoyage. Il ne lit pas ce que vous tapez, ne collecte aucune donnée et ne se connecte pas à Internet.
+KeyBrush utilise son autorisation uniquement pour bloquer les touches et les clics pendant le nettoyage. Il ne lit pas ce que vous tapez et ne collecte aucune donnée. Sa seule requête réseau est une recherche de mises à jour, une fois par jour. Elle n’a jamais lieu pendant un verrouillage, n’envoie aucune information sur votre Mac et peut être désactivée dans les Réglages.
 
 ## Licence
 
