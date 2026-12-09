@@ -5,10 +5,6 @@ struct AboutSettingsView: View {
     private static let authorURL = URL(string: "https://github.com/oemurlu")!
     private static let issuesURL = URL(string: "https://github.com/oemurlu/KeyBrush/issues")!
 
-    private var version: String {
-        Bundle.main.object(forInfoDictionaryKey: "CFBundleShortVersionString") as? String ?? "–"
-    }
-
     var body: some View {
         VStack(spacing: 12) {
             MascotView()
@@ -17,7 +13,7 @@ struct AboutSettingsView: View {
             Text("KeyBrush")
                 .font(.title2.weight(.bold))
 
-            Text("Version \(version) · Free and open source (MIT)")
+            Text("Version \(Bundle.main.appVersion) · Free and open source (MIT)")
                 .font(.callout)
                 .foregroundStyle(.secondary)
 
