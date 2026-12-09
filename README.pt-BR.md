@@ -8,7 +8,7 @@
 
 <p align="center"><a href="README.md">English</a> · <a href="README.tr.md">Türkçe</a> · <a href="README.de.md">Deutsch</a> · <a href="README.es.md">Español</a> · <a href="README.fr.md">Français</a> · <b>Português (Brasil)</b></p>
 
-<p align="center"><img src=".github/assets/lock-screen.jpg" width="720" alt="Tela de bloqueio do KeyBrush em um MacBook"></p>
+<p align="center"><img src=".github/assets/demo.gif" width="720" alt="Tela de bloqueio do KeyBrush em um MacBook"></p>
 
 ## O que ele faz
 

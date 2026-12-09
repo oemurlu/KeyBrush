@@ -8,7 +8,7 @@
 
 <p align="center"><b>English</b> · <a href="README.tr.md">Türkçe</a> · <a href="README.de.md">Deutsch</a> · <a href="README.es.md">Español</a> · <a href="README.fr.md">Français</a> · <a href="README.pt-BR.md">Português (Brasil)</a></p>
 
-<p align="center"><img src=".github/assets/lock-screen.jpg" width="720" alt="KeyBrush lock screen on a MacBook"></p>
+<p align="center"><img src=".github/assets/demo.gif" width="720" alt="KeyBrush lock screen on a MacBook"></p>
 
 ## What it does
 
