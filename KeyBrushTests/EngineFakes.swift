@@ -166,3 +166,20 @@ final class FakeTouchID: BiometricUnlocking {
         onSuccess?()
     }
 }
+
+final class FakeTouchBar: TouchBarLocking {
+    var isAvailable = true
+    private(set) var lockCount = 0
+    private(set) var unlockCount = 0
+    private(set) var isLocked = false
+
+    func lock() {
+        lockCount += 1
+        isLocked = true
+    }
+
+    func unlock() {
+        unlockCount += 1
+        isLocked = false
+    }
+}

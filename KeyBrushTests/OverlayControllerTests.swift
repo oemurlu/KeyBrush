@@ -7,13 +7,14 @@ extension RealMacTests {
     /// Shows the real lock screen windows for a moment and checks them.
     @MainActor
     struct OverlayControllerTests {
-        private func makeController() -> OverlayController {
+        private func makeController(touchBar: any TouchBarLocking = FakeTouchBar()) -> OverlayController {
             OverlayController(
                 session: LockSession(
                     inputBlocker: FakeInputBlocker(),
                     hotKeys: FakeHotKeys(),
                     presentation: FakePresentation()
-                )
+                ),
+                touchBar: touchBar
             )
         }
 
@@ -58,6 +59,34 @@ extension RealMacTests {
 
             #expect(window.performKeyEquivalent(with: event))
             #expect(window.canBecomeKey)
+        }
+
+        @Test func locksWholeTouchBarOnlyWhenAskedAndGivesItBack() {
+            let touchBar = FakeTouchBar()
+            let controller = makeController(touchBar: touchBar)
+
+            controller.show(style: .dimmed, emptyTouchBar: true, unlockMethods: .holdMethods, touchIDPrompt: nil, locale: .current)
+            #expect(touchBar.isLocked)
+            controller.hide()
+            #expect(!touchBar.isLocked)
+
+            controller.show(style: .dimmed, emptyTouchBar: false, unlockMethods: .holdMethods, touchIDPrompt: nil, locale: .current)
+            controller.hide()
+            #expect(touchBar.lockCount == 1)
+            #expect(!touchBar.isLocked)
+        }
+
+        /// On this Mac (no Touch Bar) the private calls must exist and be harmless.
+        @Test func systemModalTouchBarLoadsAndIsSafeToRepeat() {
+            let touchBar = SystemModalTouchBar()
+            #expect(touchBar.isAvailable)
+
+            touchBar.lock()
+            touchBar.lock()
+            #expect(touchBar.isLocked)
+            touchBar.unlock()
+            touchBar.unlock()
+            #expect(!touchBar.isLocked)
         }
 
         @Test func emptyTouchBarOnlyWhenAsked() throws {
