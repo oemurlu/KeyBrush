@@ -5,6 +5,7 @@ import SwiftUI
 final class OverlayController: OverlayPresenting {
     private let session: LockSession
     private let cursor = CursorControl()
+    private let touchBar: any TouchBarLocking
     private var windows: [OverlayWindow] = []
     private var style: ScreenStyle = .dimmed
     private var emptyTouchBar = true
@@ -13,8 +14,9 @@ final class OverlayController: OverlayPresenting {
     private var locale = Locale.current
     private var screenObserver: (any NSObjectProtocol)?
 
-    init(session: LockSession) {
+    init(session: LockSession, touchBar: any TouchBarLocking = SystemModalTouchBar()) {
         self.session = session
+        self.touchBar = touchBar
     }
 
     /// Number of lock screen windows on screen right now.
@@ -34,6 +36,8 @@ final class OverlayController: OverlayPresenting {
         self.locale = locale
         buildWindows()
         cursor.hide()
+        // The windows' empty NSTouchBar only clears the app area; this also covers the Control Strip.
+        if emptyTouchBar { touchBar.lock() }
 
         if screenObserver == nil {
             screenObserver = NotificationCenter.default.addObserver(
@@ -57,6 +61,7 @@ final class OverlayController: OverlayPresenting {
         removeWindows()
         touchIDPrompt = nil
         cursor.show()
+        touchBar.unlock()
     }
 
     private func buildWindows() {
