@@ -1,14 +1,14 @@
 <p align="center">
-  <img src=".github/assets/icon.png" width="128" height="128" alt="KeyBrush">
+  <img src="../.github/assets/icon.png" width="128" height="128" alt="KeyBrush">
 </p>
 
 <h1 align="center">KeyBrush</h1>
 
 <p align="center">Mac'inizin klavyesini, faresini ve trackpad'ini temizlerken kilitleyin.</p>
 
-<p align="center"><a href="README.md">English</a> · <b>Türkçe</b> · <a href="README.de.md">Deutsch</a> · <a href="README.es.md">Español</a> · <a href="README.fr.md">Français</a> · <a href="README.pt-BR.md">Português (Brasil)</a></p>
+<p align="center"><a href="../README.md">English</a> · <b>Türkçe</b> · <a href="README.de.md">Deutsch</a> · <a href="README.es.md">Español</a> · <a href="README.fr.md">Français</a> · <a href="README.pt-BR.md">Português (Brasil)</a></p>
 
-<p align="center"><img src=".github/assets/demo.gif" width="720" alt="MacBook'ta KeyBrush kilit ekranı"></p>
+<p align="center"><img src="../.github/assets/demo.gif" width="720" alt="MacBook'ta KeyBrush kilit ekranı"></p>
 
 ## Ne yapar
 
@@ -36,4 +36,4 @@ KeyBrush iznini yalnızca temizlik sırasında tuşları ve tıklamaları durdur
 
 ## Lisans
 
-MIT — bkz. [LICENSE](LICENSE). Yapan: [@oemurlu](https://github.com/oemurlu).
+MIT — bkz. [LICENSE](../LICENSE). Yapan: [@oemurlu](https://github.com/oemurlu).

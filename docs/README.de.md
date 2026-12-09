@@ -1,14 +1,14 @@
 <p align="center">
-  <img src=".github/assets/icon.png" width="128" height="128" alt="KeyBrush">
+  <img src="../.github/assets/icon.png" width="128" height="128" alt="KeyBrush">
 </p>
 
 <h1 align="center">KeyBrush</h1>
 
 <p align="center">Sperre Tastatur, Maus und Trackpad deines Mac, während du sie reinigst.</p>
 
-<p align="center"><a href="README.md">English</a> · <a href="README.tr.md">Türkçe</a> · <b>Deutsch</b> · <a href="README.es.md">Español</a> · <a href="README.fr.md">Français</a> · <a href="README.pt-BR.md">Português (Brasil)</a></p>
+<p align="center"><a href="../README.md">English</a> · <a href="README.tr.md">Türkçe</a> · <b>Deutsch</b> · <a href="README.es.md">Español</a> · <a href="README.fr.md">Français</a> · <a href="README.pt-BR.md">Português (Brasil)</a></p>
 
-<p align="center"><img src=".github/assets/demo.gif" width="720" alt="KeyBrush-Sperrbildschirm auf einem MacBook"></p>
+<p align="center"><img src="../.github/assets/demo.gif" width="720" alt="KeyBrush-Sperrbildschirm auf einem MacBook"></p>
 
 ## Was es macht
 
@@ -36,4 +36,4 @@ KeyBrush nutzt seine Berechtigung nur, um während der Reinigung Tasten und Klic
 
 ## Lizenz
 
-MIT – siehe [LICENSE](LICENSE). Erstellt von [@oemurlu](https://github.com/oemurlu).
+MIT – siehe [LICENSE](../LICENSE). Erstellt von [@oemurlu](https://github.com/oemurlu).
