@@ -1,14 +1,14 @@
 <p align="center">
-  <img src=".github/assets/icon.png" width="128" height="128" alt="KeyBrush">
+  <img src="../.github/assets/icon.png" width="128" height="128" alt="KeyBrush">
 </p>
 
 <h1 align="center">KeyBrush</h1>
 
 <p align="center">Verrouillez le clavier, la souris et le trackpad de votre Mac pendant que vous les nettoyez.</p>
 
-<p align="center"><a href="README.md">English</a> · <a href="README.tr.md">Türkçe</a> · <a href="README.de.md">Deutsch</a> · <a href="README.es.md">Español</a> · <b>Français</b> · <a href="README.pt-BR.md">Português (Brasil)</a></p>
+<p align="center"><a href="../README.md">English</a> · <a href="README.tr.md">Türkçe</a> · <a href="README.de.md">Deutsch</a> · <a href="README.es.md">Español</a> · <b>Français</b> · <a href="README.pt-BR.md">Português (Brasil)</a></p>
 
-<p align="center"><img src=".github/assets/demo.gif" width="720" alt="Écran de verrouillage de KeyBrush sur un MacBook"></p>
+<p align="center"><img src="../.github/assets/demo.gif" width="720" alt="Écran de verrouillage de KeyBrush sur un MacBook"></p>
 
 ## Ce que fait l’app
 
@@ -36,4 +36,4 @@ KeyBrush utilise son autorisation uniquement pour bloquer les touches et les cli
 
 ## Licence
 
-MIT — voir [LICENSE](LICENSE). Créé par [@oemurlu](https://github.com/oemurlu).
+MIT — voir [LICENSE](../LICENSE). Créé par [@oemurlu](https://github.com/oemurlu).

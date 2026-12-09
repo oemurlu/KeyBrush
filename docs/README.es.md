@@ -1,14 +1,14 @@
 <p align="center">
-  <img src=".github/assets/icon.png" width="128" height="128" alt="KeyBrush">
+  <img src="../.github/assets/icon.png" width="128" height="128" alt="KeyBrush">
 </p>
 
 <h1 align="center">KeyBrush</h1>
 
 <p align="center">Bloquea el teclado, el ratón y el trackpad de tu Mac mientras los limpias.</p>
 
-<p align="center"><a href="README.md">English</a> · <a href="README.tr.md">Türkçe</a> · <a href="README.de.md">Deutsch</a> · <b>Español</b> · <a href="README.fr.md">Français</a> · <a href="README.pt-BR.md">Português (Brasil)</a></p>
+<p align="center"><a href="../README.md">English</a> · <a href="README.tr.md">Türkçe</a> · <a href="README.de.md">Deutsch</a> · <b>Español</b> · <a href="README.fr.md">Français</a> · <a href="README.pt-BR.md">Português (Brasil)</a></p>
 
-<p align="center"><img src=".github/assets/demo.gif" width="720" alt="Pantalla de bloqueo de KeyBrush en un MacBook"></p>
+<p align="center"><img src="../.github/assets/demo.gif" width="720" alt="Pantalla de bloqueo de KeyBrush en un MacBook"></p>
 
 ## Qué hace
 
@@ -36,4 +36,4 @@ KeyBrush solo usa su permiso para detener teclas y clics durante la limpieza. No
 
 ## Licencia
 
-MIT: consulta [LICENSE](LICENSE). Creado por [@oemurlu](https://github.com/oemurlu).
+MIT: consulta [LICENSE](../LICENSE). Creado por [@oemurlu](https://github.com/oemurlu).

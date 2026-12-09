@@ -6,7 +6,7 @@
 
 <p align="center">Lock your Mac's keyboard, mouse and trackpad while you clean them.</p>
 
-<p align="center"><b>English</b> · <a href="README.tr.md">Türkçe</a> · <a href="README.de.md">Deutsch</a> · <a href="README.es.md">Español</a> · <a href="README.fr.md">Français</a> · <a href="README.pt-BR.md">Português (Brasil)</a></p>
+<p align="center"><b>English</b> · <a href="docs/README.tr.md">Türkçe</a> · <a href="docs/README.de.md">Deutsch</a> · <a href="docs/README.es.md">Español</a> · <a href="docs/README.fr.md">Français</a> · <a href="docs/README.pt-BR.md">Português (Brasil)</a></p>
 
 <p align="center"><img src=".github/assets/demo.gif" width="720" alt="KeyBrush lock screen on a MacBook"></p>
 
