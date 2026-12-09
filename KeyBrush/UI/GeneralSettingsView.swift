@@ -38,7 +38,15 @@ struct GeneralSettingsView: View {
                     .buttonStyle(.link)
             }
 
-            Toggle("Automatically check for updates", isOn: $updates.automaticallyChecks)
+            Section("Updates") {
+                Toggle("Automatically check for updates", isOn: $updates.automaticallyChecks)
+
+                LabeledContent {
+                    CheckForUpdatesButton(coordinator: coordinator)
+                } label: {
+                    Text("Version \(Bundle.main.appVersion)")
+                }
+            }
         }
         .formStyle(.grouped)
         .fixedSize(horizontal: false, vertical: true)
