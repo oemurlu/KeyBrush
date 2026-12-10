@@ -12,8 +12,620 @@
       },
       "shouldTranslate" : false
     },
+    "**Why the warnings?** macOS shows them for every app in this list. KeyBrush only uses this permission to stop keys and clicks while you clean. It reads nothing, saves nothing and sends nothing anywhere." : {
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "**Neden bu uyarılar?** macOS bunları bu listedeki her uygulama için gösterir. KeyBrush bu izni yalnızca temizlik sırasında tuşları ve tıklamaları durdurmak için kullanır. Hiçbir şey okumaz, kaydetmez ve hiçbir yere göndermez."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "**Warum die Warnungen?** macOS zeigt sie für jede App in dieser Liste. KeyBrush nutzt diese Berechtigung nur, um während der Reinigung Tasten und Klicks zu stoppen. Es liest nichts, speichert nichts und sendet nichts."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "**¿Por qué los avisos?** macOS los muestra para todas las apps de esta lista. KeyBrush solo usa este permiso para detener teclas y clics mientras limpias. No lee nada, no guarda nada y no envía nada a ninguna parte."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "**Pourquoi ces avertissements ?** macOS les affiche pour chaque app de cette liste. KeyBrush n’utilise cette autorisation que pour bloquer les touches et les clics pendant le nettoyage. Il ne lit rien, n’enregistre rien et n’envoie rien nulle part."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "**Por que os avisos?** O macOS os mostra para todos os apps desta lista. O KeyBrush só usa esta permissão para parar teclas e cliques enquanto você limpa. Ele não lê nada, não salva nada e não envia nada para lugar nenhum."
+          }
+        }
+      }
+    },
+    "1. Open **Privacy & Security** in System Settings." : {
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "1. Sistem Ayarları'nda **Gizlilik ve Güvenlik**'i açın."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "1. Öffne **Datenschutz & Sicherheit** in den Systemeinstellungen."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "1. Abre **Privacidad y seguridad** en Ajustes del Sistema."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "1. Ouvrez **Confidentialité et sécurité** dans Réglages Système."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "1. Abra **Privacidade e Segurança** nos Ajustes do Sistema."
+          }
+        }
+      }
+    },
+    "2. Click **Accessibility**." : {
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "2. **Erişilebilirlik**'e tıklayın."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "2. Klicke auf **Bedienungshilfen**."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "2. Haz clic en **Accesibilidad**."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "2. Cliquez sur **Accessibilité**."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "2. Clique em **Acessibilidade**."
+          }
+        }
+      }
+    },
+    "2. Click **Device Control and Data Access**." : {
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "2. **Aygıt Denetimi ve Veri Erişimi**'ne tıklayın."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "2. Klicke auf **Gerätesteuerung und Datenzugriff**."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "2. Haz clic en **Control del dispositivo y acceso a datos**."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "2. Cliquez sur **Contrôle de l’appareil et accès aux données**."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "2. Clique em **Controle do Dispositivo e Acesso a Dados**."
+          }
+        }
+      }
+    },
+    "2. Click **System & App Protection Override**." : {
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "2. **System & App Protection Override**'a tıklayın."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "2. Klicke auf **System & App Protection Override**."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "2. Haz clic en **System & App Protection Override**."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "2. Cliquez sur **System & App Protection Override**."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "2. Clique em **System & App Protection Override**."
+          }
+        }
+      }
+    },
+    "3. Click **+** and choose **KeyBrush** in Applications." : {
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "3. **+**'ya tıklayın ve Uygulamalar'dan **KeyBrush**'ı seçin."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "3. Klicke auf **+** und wähle **KeyBrush** in Programme."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "3. Haz clic en **+** y elige **KeyBrush** en Aplicaciones."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "3. Cliquez sur **+** et choisissez **KeyBrush** dans Applications."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "3. Clique em **+** e escolha o **KeyBrush** em Aplicativos."
+          }
+        }
+      }
+    },
+    "3. Click **+**, choose **KeyBrush** in Applications, and turn it on." : {
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "3. **+**'ya tıklayın, Uygulamalar'dan **KeyBrush**'ı seçin ve açın."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "3. Klicke auf **+**, wähle **KeyBrush** in Programme und aktiviere es."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "3. Haz clic en **+**, elige **KeyBrush** en Aplicaciones y actívalo."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "3. Cliquez sur **+**, choisissez **KeyBrush** dans Applications, puis activez-le."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "3. Clique em **+**, escolha o **KeyBrush** em Aplicativos e ative-o."
+          }
+        }
+      }
+    },
+    "4. Click **Override System Protections**, not Choose Apps. macOS then shows five warnings: click each red **OK**, then **Allow System & App Protection Override**." : {
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "4. Choose Apps'e değil, **Override System Protections**'a tıklayın. macOS ardından beş uyarı gösterir: her kırmızı **OK**'a, sonra **Allow System & App Protection Override**'a tıklayın."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "4. Klicke auf **Override System Protections**, nicht auf Choose Apps. macOS zeigt dann fünf Warnungen: Klicke auf jedes rote **OK** und dann auf **Allow System & App Protection Override**."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "4. Haz clic en **Override System Protections**, no en Choose Apps. macOS muestra entonces cinco avisos: haz clic en cada **OK** rojo y después en **Allow System & App Protection Override**."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "4. Cliquez sur **Override System Protections**, pas sur Choose Apps. macOS affiche alors cinq avertissements : cliquez sur chaque **OK** rouge, puis sur **Allow System & App Protection Override**."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "4. Clique em **Override System Protections**, não em Choose Apps. O macOS mostra então cinco avisos: clique em cada **OK** vermelho e depois em **Allow System & App Protection Override**."
+          }
+        }
+      }
+    },
+    "5. Relaunch KeyBrush." : {
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "5. KeyBrush'ı yeniden başlatın."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "5. Starte KeyBrush neu."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "5. Reinicia KeyBrush."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "5. Relancez KeyBrush."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "5. Reabra o KeyBrush."
+          }
+        }
+      }
+    },
     "@oemurlu" : {
       "shouldTranslate" : false
+    },
+    "Add KeyBrush by hand" : {
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "KeyBrush'ı elle ekleyin"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "KeyBrush manuell hinzufügen"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Añade KeyBrush a mano"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ajouter KeyBrush manuellement"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Adicione o KeyBrush manualmente"
+          }
+        }
+      }
+    },
+    "Click **+**, add KeyBrush and choose **Override System Protections**." : {
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "**+**'ya tıklayın, KeyBrush'ı ekleyin ve **Override System Protections**'ı seçin."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Klicke auf **+**, füge KeyBrush hinzu und wähle **Override System Protections**."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Haz clic en **+**, añade KeyBrush y elige **Override System Protections**."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Cliquez sur **+**, ajoutez KeyBrush et choisissez **Override System Protections**."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Clique em **+**, adicione o KeyBrush e escolha **Override System Protections**."
+          }
+        }
+      }
+    },
+    "If KeyBrush is already in the list, remove it with **−** and add it again." : {
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "KeyBrush listede zaten varsa **−** ile kaldırıp yeniden ekleyin."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Wenn KeyBrush schon in der Liste ist, entferne es mit **−** und füge es erneut hinzu."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Si KeyBrush ya está en la lista, quítalo con **−** y vuelve a añadirlo."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Si KeyBrush est déjà dans la liste, retirez-le avec **−** puis ajoutez-le à nouveau."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Se o KeyBrush já estiver na lista, remova-o com **−** e adicione-o de novo."
+          }
+        }
+      }
+    },
+    "If you picked Choose Apps, remove KeyBrush with **−** and add it again." : {
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Choose Apps'i seçtiyseniz KeyBrush'ı **−** ile kaldırıp yeniden ekleyin."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Wenn du Choose Apps gewählt hast, entferne KeyBrush mit **−** und füge es erneut hinzu."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Si elegiste Choose Apps, quita KeyBrush con **−** y vuelve a añadirlo."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Si vous avez choisi Choose Apps, retirez KeyBrush avec **−** puis ajoutez-le à nouveau."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Se você escolheu Choose Apps, remova o KeyBrush com **−** e adicione-o de novo."
+          }
+        }
+      }
+    },
+    "KeyBrush is open source, so anyone can check its code." : {
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "KeyBrush açık kaynaklıdır; kodunu herkes inceleyebilir."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "KeyBrush ist Open Source, jeder kann den Code prüfen."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "KeyBrush es de código abierto: cualquiera puede revisar su código."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "KeyBrush est open source : tout le monde peut vérifier son code."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "O KeyBrush tem código aberto: qualquer pessoa pode conferir o código."
+          }
+        }
+      }
+    },
+    "Not working?" : {
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Çalışmıyor mu?"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Funktioniert nicht?"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "¿No funciona?"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ça ne marche pas ?"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Não funcionou?"
+          }
+        }
+      }
+    },
+    "Open Privacy & Security" : {
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Gizlilik ve Güvenlik'i Aç"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Datenschutz & Sicherheit öffnen"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Abrir Privacidad y seguridad"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ouvrir Confidentialité et sécurité"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Abrir Privacidade e Segurança"
+          }
+        }
+      }
+    },
+    "Relaunch KeyBrush" : {
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "KeyBrush'ı Yeniden Başlat"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "KeyBrush neu starten"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Reiniciar KeyBrush"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Relancer KeyBrush"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Reabrir o KeyBrush"
+          }
+        }
+      }
+    },
+    "Relaunch KeyBrush to use the new permission. Still not allowed after that? You may have picked **Choose Apps**: remove KeyBrush with **−**, add it again and pick **Override System Protections**." : {
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Yeni izni kullanmak için KeyBrush'ı yeniden başlatın. Sonra da izin verilmemiş görünüyorsa **Choose Apps** seçilmiş olabilir: KeyBrush'ı **−** ile kaldırın, yeniden ekleyin ve **Override System Protections**'ı seçin."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Starte KeyBrush neu, um die neue Berechtigung zu nutzen. Danach immer noch nicht erlaubt? Vielleicht hast du **Choose Apps** gewählt: Entferne KeyBrush mit **−**, füge es erneut hinzu und wähle **Override System Protections**."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Reinicia KeyBrush para usar el nuevo permiso. ¿Sigue sin estar permitido? Quizá elegiste **Choose Apps**: quita KeyBrush con **−**, vuelve a añadirlo y elige **Override System Protections**."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Relancez KeyBrush pour utiliser la nouvelle autorisation. Toujours pas autorisé ensuite ? Vous avez peut-être choisi **Choose Apps** : retirez KeyBrush avec **−**, ajoutez-le à nouveau et choisissez **Override System Protections**."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Reabra o KeyBrush para usar a nova permissão. Ainda não permitido depois disso? Talvez você tenha escolhido **Choose Apps**: remova o KeyBrush com **−**, adicione-o de novo e escolha **Override System Protections**."
+          }
+        }
+      }
     },
     "Updates" : {
       "localizations" : {
@@ -79,6 +691,40 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Versão %@"
+          }
+        }
+      }
+    },
+    "View the source code" : {
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kaynak kodu görüntüle"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Quellcode ansehen"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ver el código fuente"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Voir le code source"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ver o código-fonte"
           }
         }
       }
@@ -1404,6 +2050,40 @@
         }
       }
     },
+    "macOS calls this **Accessibility**. KeyBrush only uses it to stop keys and clicks during a clean. It reads nothing and sends nothing anywhere." : {
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "macOS bunu **Erişilebilirlik** olarak adlandırır. KeyBrush bunu yalnızca temizlik sırasında tuşları ve tıklamaları durdurmak için kullanır. Hiçbir şey okumaz ve hiçbir yere bir şey göndermez."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "macOS nennt das **Bedienungshilfen**. KeyBrush nutzt es nur, um während einer Reinigung Tasten und Klicks zu stoppen. Es liest nichts und sendet nichts."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "macOS lo llama **Accesibilidad**. KeyBrush solo lo usa para detener teclas y clics durante una limpieza. No lee nada ni envía nada a ninguna parte."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "macOS appelle cela **Accessibilité**. KeyBrush ne l’utilise que pour bloquer les touches et les clics pendant un nettoyage. Il ne lit rien et n’envoie rien nulle part."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "O macOS chama isso de **Acessibilidade**. O KeyBrush só usa isso para parar teclas e cliques durante uma limpeza. Ele não lê nada e não envia nada para lugar nenhum."
+          }
+        }
+      }
+    },
     "macOS calls this **Device Control and Data Access**. KeyBrush only uses it to stop keys and clicks during a clean. It reads nothing and sends nothing anywhere." : {
       "localizations" : {
         "tr" : {
@@ -1910,6 +2590,40 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Opções…"
+          }
+        }
+      }
+    },
+    "macOS calls this **System & App Protection Override**. KeyBrush only uses it to stop keys and clicks during a clean. It reads nothing and sends nothing anywhere." : {
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "macOS bunu **System & App Protection Override** olarak adlandırır. KeyBrush bunu yalnızca temizlik sırasında tuşları ve tıklamaları durdurmak için kullanır. Hiçbir şey okumaz ve hiçbir yere bir şey göndermez."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "macOS nennt das **System & App Protection Override**. KeyBrush nutzt es nur, um während einer Reinigung Tasten und Klicks zu stoppen. Es liest nichts und sendet nichts."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "macOS lo llama **System & App Protection Override**. KeyBrush solo lo usa para detener teclas y clics durante una limpieza. No lee nada ni envía nada a ninguna parte."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "macOS appelle cela **System & App Protection Override**. KeyBrush ne l’utilise que pour bloquer les touches et les clics pendant un nettoyage. Il ne lit rien et n’envoie rien nulle part."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "O macOS chama isso de **System & App Protection Override**. O KeyBrush só usa isso para parar teclas e cliques durante uma limpeza. Ele não lê nada e não envia nada para lugar nenhum."
           }
         }
       }

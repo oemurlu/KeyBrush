@@ -15,6 +15,7 @@ struct MainView: View {
                     model: SetupViewModel(
                         permission: coordinator.permission,
                         onlyPermission: coordinator.setupNeedsOnlyPermission,
+                        onRelaunch: coordinator.relaunch,
                         onFinish: coordinator.finishSetup
                     )
                 )

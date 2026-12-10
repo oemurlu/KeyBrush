@@ -7,11 +7,11 @@ extension RealMacTests {
     @MainActor
     struct AccessibilityPermissionTests {
         @Test func matchesTheSystemTrustState() {
-            #expect(AccessibilityPermission().isGranted == AXIsProcessTrusted())
+            #expect(AccessibilityPermission(page: .deviceControl).isGranted == AXIsProcessTrusted())
         }
 
-        @Test func legacySettingsLinkPointsAtAccessibility() {
-            #expect(AccessibilityPermission.legacySettingsURL.absoluteString.contains("Privacy_Accessibility"))
+        @Test func settingsLinkPointsAtAccessibility() {
+            #expect(AccessibilityPermission.settingsURL.absoluteString.contains("Privacy_Accessibility"))
         }
     }
 }
