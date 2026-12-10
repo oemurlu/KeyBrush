@@ -12,8 +12,11 @@ final class SetupViewModel {
     private(set) var isPracticeHolding = false
 
     @ObservationIgnored let permission: PermissionMonitor
+    /// Where macOS lists the permission on this Mac; the setup text follows it.
+    @ObservationIgnored let permissionPage: PermissionPage
     @ObservationIgnored private let steps: [SetupStep]
     @ObservationIgnored private let onFinish: () -> Void
+    @ObservationIgnored private let onRelaunch: () -> Void
     @ObservationIgnored private let now: () -> TimeInterval
     @ObservationIgnored private var detector = UnlockDetector()
 
@@ -21,10 +24,14 @@ final class SetupViewModel {
     init(
         permission: PermissionMonitor,
         onlyPermission: Bool = false,
+        permissionPage: PermissionPage = .current,
         now: @escaping () -> TimeInterval = { ProcessInfo.processInfo.systemUptime },
+        onRelaunch: @escaping () -> Void = {},
         onFinish: @escaping () -> Void
     ) {
         self.permission = permission
+        self.permissionPage = permissionPage
+        self.onRelaunch = onRelaunch
         self.steps = onlyPermission ? [.permission] : SetupStep.allCases
         self.step = steps[0]
         self.now = now
@@ -60,6 +67,11 @@ final class SetupViewModel {
     func openSystemSettings() {
         permission.openSystemSettings()
         permission.start()
+    }
+
+    /// Starts KeyBrush again so a grant made while it runs is picked up (macOS 27.3).
+    func relaunch() {
+        onRelaunch()
     }
 
     // MARK: Practice

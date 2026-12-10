@@ -273,4 +273,8 @@ final class AppCoordinator {
     func quit() {
         activation.terminate()
     }
+
+    func relaunch() {
+        activation.relaunch()
+    }
 }

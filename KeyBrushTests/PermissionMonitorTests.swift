@@ -55,4 +55,18 @@ struct PermissionMonitorTests {
 
         #expect(checker.openCount == 1)
     }
+
+    @Test func reportsALimitedGrant() {
+        checker.isGranted = false
+        checker.isLimited = true
+        let monitor = PermissionMonitor(checker: checker)
+        monitor.refresh()
+
+        #expect(monitor.isLimited)
+
+        checker.isGranted = true
+        monitor.refresh()
+
+        #expect(!monitor.isLimited)
+    }
 }

@@ -119,4 +119,17 @@ struct SetupViewModelTests {
 
         #expect(model.practiceCompleted)
     }
+
+    @Test func relaunchGoesToTheApp() {
+        var relaunches = 0
+        let model = SetupViewModel(
+            permission: PermissionMonitor(checker: permission),
+            onRelaunch: { relaunches += 1 },
+            onFinish: {}
+        )
+
+        model.relaunch()
+
+        #expect(relaunches == 1)
+    }
 }

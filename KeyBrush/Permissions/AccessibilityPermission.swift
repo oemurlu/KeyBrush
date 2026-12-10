@@ -1,28 +1,50 @@
 import AppKit
 import ApplicationServices
+import CoreGraphics
 
-/// `PermissionChecking` backed by the Accessibility trust API.
-///
-/// Phase 0 showed that on macOS 27 this trust covers "Device Control and Data Access",
-/// and that the system never asks by itself — the app has to send the user there.
+/// `PermissionChecking` backed by the Accessibility trust API and, on macOS 27.3 and later,
+/// the event access checks.
 final class AccessibilityPermission: PermissionChecking {
-    /// Before macOS 27 the Accessibility list has its own page.
-    static let legacySettingsURL = URL(
+    /// Opens Accessibility before macOS 27 and System & App Protection Override on 27.3.
+    static let settingsURL = URL(
         string: "x-apple.systempreferences:com.apple.preference.security?Privacy_Accessibility"
     )!
 
+    private let page: PermissionPage
+
+    init(page: PermissionPage = .current) {
+        self.page = page
+    }
+
     var isGranted: Bool {
-        AXIsProcessTrusted()
+        guard AXIsProcessTrusted() else { return false }
+        guard page == .protectionOverride else { return true }
+        // On 27.3 "Choose Apps" also makes the process trusted, yet the tap then gets no events.
+        // Only "Override System Protections" gives post and listen access.
+        return CGPreflightPostEventAccess() && CGPreflightListenEventAccess()
+    }
+
+    var isLimited: Bool {
+        page == .protectionOverride && AXIsProcessTrusted() && !isGranted
     }
 
     func openSystemSettings() {
-        // Asking with the prompt option adds KeyBrush to the list (switched off) and opens the
-        // right page: "Device Control and Data Access" on macOS 27, an alert with a button before.
+        switch page {
+        case .protectionOverride:
+            // The prompt shows nothing on 27.3, so go to the page directly.
+            NSWorkspace.shared.open(Self.settingsURL)
+        case .deviceControl:
+            // The prompt adds KeyBrush to the list (switched off) and opens the page.
+            promptForTrust()
+        case .accessibility:
+            // The prompt adds KeyBrush to the list; the page is opened by hand.
+            promptForTrust()
+            NSWorkspace.shared.open(Self.settingsURL)
+        }
+    }
+
+    private func promptForTrust() {
         let options = ["AXTrustedCheckOptionPrompt": true] as CFDictionary
         _ = AXIsProcessTrustedWithOptions(options)
-
-        if #unavailable(macOS 27) {
-            NSWorkspace.shared.open(Self.legacySettingsURL)
-        }
     }
 }

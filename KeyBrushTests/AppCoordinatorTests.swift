@@ -8,11 +8,13 @@ struct AppCoordinatorTests {
         var showsInDock: [Bool] = []
         var activateCount = 0
         var terminateCount = 0
+        var relaunchCount = 0
         var appearances: [AppearanceMode] = []
 
         func setShowsInDock(_ showsInDock: Bool) { self.showsInDock.append(showsInDock) }
         func activate() { activateCount += 1 }
         func terminate() { terminateCount += 1 }
+        func relaunch() { relaunchCount += 1 }
         func setAppearance(_ mode: AppearanceMode) { appearances.append(mode) }
     }
 
@@ -446,5 +448,14 @@ struct AppCoordinatorTests {
         coordinator.quit()
 
         #expect(activation.terminateCount == 1)
+    }
+
+    @Test func relaunchRestartsTheApp() {
+        let coordinator = makeCoordinator()
+
+        coordinator.relaunch()
+
+        #expect(activation.relaunchCount == 1)
+        #expect(activation.terminateCount == 0)
     }
 }

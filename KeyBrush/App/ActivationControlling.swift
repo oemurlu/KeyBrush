@@ -6,6 +6,8 @@ protocol ActivationControlling {
     func activate()
     /// Quits the app.
     func terminate()
+    /// Quits and starts a fresh copy of the app.
+    func relaunch()
     /// Forces light or dark for all windows, or follows the Mac.
     func setAppearance(_ mode: AppearanceMode)
 }

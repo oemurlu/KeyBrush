@@ -109,11 +109,13 @@ struct NoActivation: ActivationControlling {
     func setShowsInDock(_ showsInDock: Bool) {}
     func activate() {}
     func terminate() {}
+    func relaunch() {}
     func setAppearance(_ mode: AppearanceMode) {}
 }
 
 final class FakePermission: PermissionChecking {
     var isGranted = true
+    var isLimited = false
     private(set) var openCount = 0
 
     func openSystemSettings() { openCount += 1 }
